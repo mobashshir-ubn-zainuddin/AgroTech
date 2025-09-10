@@ -265,5 +265,14 @@
     "followUs": "Follow Us",
     "copyright": "© 2023 AgroTech. All rights reserved.",
     "language": "Language"
+  },
+  "chatbot": {
+    "openChat": "Open chat",
+    "closeChat": "Close chat",
+    "startConversation": "Start a conversation with AgriBot",
+    "typeMessage": "Type a message...",
+    "voiceInputSoon": "Voice input coming soon.",
+    "fileUploaded": "File uploaded:",
+    "fileReceived": "I received your file. This is a placeholder response."
   }
 }
