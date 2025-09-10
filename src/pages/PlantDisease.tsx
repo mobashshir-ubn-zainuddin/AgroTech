@@ -1,9 +1,41 @@
-import { ArrowLeft, Bug, Camera, Shield } from 'lucide-react';
+import { ArrowLeft, Bug, Camera, Mic, Upload, Leaf, AlertCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { useState } from 'react';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 
 const PlantDisease = () => {
+  const [activeInput, setActiveInput] = useState<string | null>(null);
+  const [textInput, setTextInput] = useState('');
+  const [showResults, setShowResults] = useState(false);
+  const [file, setFile] = useState<File | null>(null);
+  
+  const handleInputSelect = (inputType: string) => {
+    setActiveInput(inputType);
+    setShowResults(false);
+  };
+  
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files[0]) {
+      setFile(e.target.files[0]);
+      setActiveInput('upload');
+    }
+  };
+  
+  const handleSubmit = () => {
+    // In a real app, this would process the input and get results from an API
+    // For now, we'll just show the placeholder results
+    setShowResults(true);
+    
+    // Smooth scroll to results
+    setTimeout(() => {
+      document.getElementById('results-section')?.scrollIntoView({ behavior: 'smooth' });
+    }, 100);
+  };
+  
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
@@ -20,58 +52,189 @@ const PlantDisease = () => {
             </div>
             <h1 className="text-4xl md:text-5xl font-bold mb-4">Plant Disease & Pest Control</h1>
             <p className="text-xl text-white/90 max-w-3xl">
-              Advanced AI-powered disease detection and integrated pest management solutions 
-              to protect your crops and maximize yields.
+              Quickly identify plant diseases and pests through image, voice, or text input. 
+              Get the name of the pest/disease and recommended solutions instantly.
             </p>
           </div>
         </div>
 
-        {/* Coming Soon Content */}
-        <div className="section-container">
-          <div className="section-content">
-            <div className="text-center max-w-4xl mx-auto">
-              <div className="bg-gradient-to-br from-destructive/10 to-primary/5 rounded-2xl p-12 mb-12">
-                <Bug className="h-24 w-24 text-destructive mx-auto mb-6" />
-                <h2 className="text-3xl font-bold text-foreground mb-4">
-                  Disease Detection Platform Coming Soon
-                </h2>
-                <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-                  Revolutionary plant health monitoring system with cutting-edge features:
-                </p>
-                
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-                  <div className="bg-white rounded-lg p-6 shadow-lg">
-                    <Camera className="h-12 w-12 text-destructive mx-auto mb-4" />
-                    <h3 className="font-semibold text-foreground mb-2">AI Image Recognition</h3>
-                    <p className="text-muted-foreground text-sm">
-                      Instant disease identification through photo analysis
+        {/* Input Options Section */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div className="bg-gradient-to-br from-destructive/10 to-primary/5 rounded-2xl p-8 md:p-12">
+            <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-6 text-center">
+              How would you like to identify your plant issue?
+            </h2>
+            
+            {/* Input Options */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+              {/* Upload Image */}
+              <Card 
+                className={`cursor-pointer transition-all hover:shadow-md ${activeInput === 'upload' ? 'ring-2 ring-primary' : ''}`}
+                onClick={() => handleInputSelect('upload')}
+              >
+                <CardHeader className="text-center pb-2">
+                  <Upload className="h-10 w-10 text-primary mx-auto" />
+                  <CardTitle className="text-lg mt-2">Upload Image</CardTitle>
+                </CardHeader>
+                <CardContent className="text-center">
+                  <CardDescription>Upload a photo of your plant</CardDescription>
+                </CardContent>
+              </Card>
+              
+              {/* Capture Image */}
+              <Card 
+                className={`cursor-pointer transition-all hover:shadow-md ${activeInput === 'capture' ? 'ring-2 ring-primary' : ''}`}
+                onClick={() => handleInputSelect('capture')}
+              >
+                <CardHeader className="text-center pb-2">
+                  <Camera className="h-10 w-10 text-primary mx-auto" />
+                  <CardTitle className="text-lg mt-2">Capture Image</CardTitle>
+                </CardHeader>
+                <CardContent className="text-center">
+                  <CardDescription>Take a photo with your camera</CardDescription>
+                </CardContent>
+              </Card>
+              
+              {/* Voice Input */}
+              <Card 
+                className={`cursor-pointer transition-all hover:shadow-md ${activeInput === 'voice' ? 'ring-2 ring-primary' : ''}`}
+                onClick={() => handleInputSelect('voice')}
+              >
+                <CardHeader className="text-center pb-2">
+                  <Mic className="h-10 w-10 text-primary mx-auto" />
+                  <CardTitle className="text-lg mt-2">Voice Input</CardTitle>
+                </CardHeader>
+                <CardContent className="text-center">
+                  <CardDescription>Describe the symptoms by voice</CardDescription>
+                </CardContent>
+              </Card>
+              
+              {/* Text Input */}
+              <Card 
+                className={`cursor-pointer transition-all hover:shadow-md ${activeInput === 'text' ? 'ring-2 ring-primary' : ''}`}
+                onClick={() => handleInputSelect('text')}
+              >
+                <CardHeader className="text-center pb-2">
+                  <Leaf className="h-10 w-10 text-primary mx-auto" />
+                  <CardTitle className="text-lg mt-2">Text Input</CardTitle>
+                </CardHeader>
+                <CardContent className="text-center">
+                  <CardDescription>Type the symptoms you observe</CardDescription>
+                </CardContent>
+              </Card>
+            </div>
+            
+            {/* Active Input Area */}
+            <div className="mb-8">
+              {activeInput === 'upload' && (
+                <div className="bg-white p-6 rounded-lg shadow-sm">
+                  <h3 className="font-medium mb-4">Upload an image of your plant</h3>
+                  <div className="flex flex-col items-center justify-center border-2 border-dashed border-gray-300 rounded-lg p-6 mb-4">
+                    <Upload className="h-12 w-12 text-gray-400 mb-2" />
+                    <p className="text-sm text-gray-500 mb-2">
+                      {file ? file.name : 'Drag and drop your image here, or click to browse'}
                     </p>
-                  </div>
-                  
-                  <div className="bg-white rounded-lg p-6 shadow-lg">
-                    <Shield className="h-12 w-12 text-primary mx-auto mb-4" />
-                    <h3 className="font-semibold text-foreground mb-2">Treatment Plans</h3>
-                    <p className="text-muted-foreground text-sm">
-                      Customized treatment recommendations and prevention strategies
-                    </p>
-                  </div>
-                  
-                  <div className="bg-white rounded-lg p-6 shadow-lg">
-                    <Bug className="h-12 w-12 text-destructive mx-auto mb-4" />
-                    <h3 className="font-semibold text-foreground mb-2">Pest Management</h3>
-                    <p className="text-muted-foreground text-sm">
-                      Integrated pest control solutions and monitoring systems
-                    </p>
+                    <Input 
+                      type="file" 
+                      accept="image/*" 
+                      className="max-w-xs" 
+                      onChange={handleFileChange}
+                    />
                   </div>
                 </div>
-                
-                <Button className="btn-hero">
-                  Join Beta Program
+              )}
+              
+              {activeInput === 'capture' && (
+                <div className="bg-white p-6 rounded-lg shadow-sm">
+                  <h3 className="font-medium mb-4">Take a photo with your camera</h3>
+                  <div className="flex flex-col items-center justify-center border-2 border-dashed border-gray-300 rounded-lg p-6 mb-4">
+                    <Camera className="h-12 w-12 text-gray-400 mb-2" />
+                    <p className="text-sm text-gray-500 mb-4">Click the button below to access your camera</p>
+                    <Button variant="outline">
+                      <Camera className="mr-2" /> Open Camera
+                    </Button>
+                  </div>
+                </div>
+              )}
+              
+              {activeInput === 'voice' && (
+                <div className="bg-white p-6 rounded-lg shadow-sm">
+                  <h3 className="font-medium mb-4">Describe the symptoms by voice</h3>
+                  <div className="flex flex-col items-center justify-center border-2 border-dashed border-gray-300 rounded-lg p-6 mb-4">
+                    <Mic className="h-12 w-12 text-gray-400 mb-2" />
+                    <p className="text-sm text-gray-500 mb-4">Click the button and start speaking</p>
+                    <Button variant="outline">
+                      <Mic className="mr-2" /> Start Recording
+                    </Button>
+                  </div>
+                </div>
+              )}
+              
+              {activeInput === 'text' && (
+                <div className="bg-white p-6 rounded-lg shadow-sm">
+                  <h3 className="font-medium mb-4">Describe the symptoms you observe</h3>
+                  <Textarea 
+                    placeholder="Example: Yellow spots on tomato leaves, curling edges, small white insects underneath..."
+                    className="min-h-[120px] mb-4"
+                    value={textInput}
+                    onChange={(e) => setTextInput(e.target.value)}
+                  />
+                </div>
+              )}
+            </div>
+            
+            {/* Submit Button */}
+            {activeInput && (
+              <div className="flex justify-center">
+                <Button 
+                  size="lg" 
+                  onClick={handleSubmit}
+                  className="px-8 py-6 text-lg font-medium"
+                >
+                  Get Results
                 </Button>
               </div>
-            </div>
+            )}
           </div>
         </div>
+        
+        {/* Results Section */}
+        {showResults && (
+          <div id="results-section" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-6">Analysis Results</h2>
+            
+            <Card className="mb-12 border-l-4 border-l-primary">
+              <CardHeader>
+                <div className="flex items-start gap-4">
+                  <AlertCircle className="h-8 w-8 text-primary mt-1" />
+                  <div>
+                    <CardTitle>Diagnosis</CardTitle>
+                    <CardDescription className="text-lg font-medium mt-2">
+                      Possible Disease: Leaf Rust
+                    </CardDescription>
+                  </div>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <div className="bg-muted/50 p-4 rounded-lg">
+                  <h4 className="font-medium mb-2">Recommendation:</h4>
+                  <ul className="list-disc pl-5 space-y-1">
+                    <li>Apply copper-based fungicide as soon as possible</li>
+                    <li>Remove and destroy infected leaves</li>
+                    <li>Improve air circulation around plants</li>
+                    <li>Water at the base of plants to avoid wetting leaves</li>
+                    <li>Consider resistant varieties for future plantings</li>
+                  </ul>
+                </div>
+              </CardContent>
+              <CardFooter>
+                <Button variant="outline" className="w-full sm:w-auto">
+                  View Detailed Report
+                </Button>
+              </CardFooter>
+            </Card>
+          </div>
+        )}
       </main>
       
       <Footer />
