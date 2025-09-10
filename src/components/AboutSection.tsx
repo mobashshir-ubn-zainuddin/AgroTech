@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { CheckCircle, Leaf, TrendingUp, Shield } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import aboutImage from '@/assets/about-farming.jpg';
 
 const AboutSection = () => {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
+  const { t } = useTranslation();
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -26,18 +28,18 @@ const AboutSection = () => {
   const features = [
     {
       icon: <TrendingUp className="h-6 w-6 text-primary" />,
-      title: "Real-time Market Data",
-      description: "Get up-to-date pricing information for optimal selling decisions"
+      title: t('about.features.marketData.title'),
+      description: t('about.features.marketData.description')
     },
     {
       icon: <Leaf className="h-6 w-6 text-primary" />,
-      title: "Soil Health Monitoring",
-      description: "Advanced analysis to maintain and improve your soil quality"
+      title: t('about.features.soilHealth.title'),
+      description: t('about.features.soilHealth.description')
     },
     {
       icon: <Shield className="h-6 w-6 text-primary" />,
-      title: "Pest & Disease Control",
-      description: "Early detection and treatment recommendations for crop protection"
+      title: t('about.features.pestControl.title'),
+      description: t('about.features.pestControl.description')
     }
   ];
 
@@ -49,18 +51,13 @@ const AboutSection = () => {
           <div className={`space-y-8 ${isVisible ? 'fade-in-up animate' : 'fade-in-up'}`}>
             <div>
               <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
-                About <span className="text-primary">AgroTech</span>
+                {t('about.title')} <span className="text-primary">{t('about.titleAccent')}</span>
               </h2>
               <p className="text-lg text-muted-foreground leading-relaxed mb-8">
-                This comprehensive platform provides farmers with cutting-edge tools and insights to maximize 
-                crop yields, optimize resource usage, and make data-driven decisions. From real-time market 
-                prices to advanced soil health analysis, we're revolutionizing modern agriculture through 
-                technology and innovation.
+                {t('about.paragraph1')}
               </p>
               <p className="text-lg text-muted-foreground leading-relaxed">
-                Our mission is to bridge the gap between traditional farming practices and modern technology, 
-                empowering farmers with the knowledge and tools they need to succeed in today's competitive 
-                agricultural landscape.
+                {t('about.paragraph2')}
               </p>
             </div>
 
@@ -85,12 +82,12 @@ const AboutSection = () => {
             {/* Stats */}
             <div className={`grid grid-cols-2 gap-6 pt-8 ${isVisible ? 'fade-in-up animate stagger-4' : 'fade-in-up'}`}>
               <div className="text-center p-4 bg-primary/5 rounded-lg">
-                <div className="text-2xl font-bold text-primary">24/7</div>
-                <div className="text-sm text-muted-foreground">Support Available</div>
+                <div className="text-2xl font-bold text-primary">{t('about.stats.support.value')}</div>
+                <div className="text-sm text-muted-foreground">{t('about.stats.support.label')}</div>
               </div>
               <div className="text-center p-4 bg-accent/5 rounded-lg">
-                <div className="text-2xl font-bold text-accent">AI-Powered</div>
-                <div className="text-sm text-muted-foreground">Analytics</div>
+                <div className="text-2xl font-bold text-accent">{t('about.stats.analytics.value')}</div>
+                <div className="text-sm text-muted-foreground">{t('about.stats.analytics.label')}</div>
               </div>
             </div>
           </div>
@@ -110,8 +107,8 @@ const AboutSection = () => {
                 <div className="flex items-center space-x-3">
                   <CheckCircle className="h-8 w-8 text-accent" />
                   <div>
-                    <div className="font-semibold text-foreground">Smart Monitoring</div>
-                    <div className="text-sm text-muted-foreground">Real-time crop health tracking</div>
+                    <div className="font-semibold text-foreground">{t('about.smartMonitoring.title', 'Smart Monitoring')}</div>
+                    <div className="text-sm text-muted-foreground">{t('about.smartMonitoring.description', 'Real-time crop health tracking')}</div>
                   </div>
                 </div>
               </div>

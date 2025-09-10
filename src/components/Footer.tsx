@@ -1,26 +1,28 @@
 import { Sprout, Mail, Phone, MapPin, Facebook, Twitter, Instagram, Linkedin } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
+  const { t } = useTranslation();
 
   const footerLinks = {
     services: [
-      { name: 'Market Price', href: '/market-price' },
-      { name: 'Fertilizer & Soil Health', href: '/fertilizer' },
-      { name: 'Crop Advisory', href: '/crop-advisory' },
-      { name: 'Plant Disease Control', href: '/plant-disease' },
+      { name: t('footer.sections.services.links.marketPrice', 'Market Price'), href: '/market-price' },
+      { name: t('footer.sections.services.links.fertilizer', 'Fertilizer & Soil Health'), href: '/fertilizer' },
+      { name: t('footer.sections.services.links.cropAdvisory', 'Crop Advisory'), href: '/crop-advisory' },
+      { name: t('footer.sections.services.links.pestControl', 'Plant Disease Control'), href: '/plant-disease' },
     ],
     company: [
-      { name: 'About Us', href: '/#about' },
-      { name: 'Contact', href: '/contact' },
-      { name: 'Careers', href: '/careers' },
-      { name: 'Privacy Policy', href: '/privacy' },
+      { name: t('footer.sections.company.links.about', 'About Us'), href: '/#about' },
+      { name: t('footer.sections.company.links.contact', 'Contact'), href: '/contact' },
+      { name: t('footer.sections.company.links.careers', 'Careers'), href: '/careers' },
+      { name: t('footer.sections.company.links.privacy', 'Privacy Policy'), href: '/privacy' },
     ],
     support: [
-      { name: 'Help Center', href: '/help' },
-      { name: 'Documentation', href: '/docs' },
-      { name: 'API Reference', href: '/api' },
-      { name: 'Community', href: '/community' },
+      { name: t('footer.sections.support.links.helpCenter', 'Help Center'), href: '/help' },
+      { name: t('footer.sections.support.links.documentation', 'Documentation'), href: '/docs' },
+      { name: t('footer.sections.support.links.apiReference', 'API Reference'), href: '/api' },
+      { name: t('footer.sections.support.links.community', 'Community'), href: '/community' },
     ]
   };
 
@@ -41,33 +43,32 @@ const Footer = () => {
             <div className="lg:col-span-1">
               <div className="flex items-center space-x-2 mb-4">
                 <Sprout className="h-8 w-8 text-accent" />
-                <span className="text-2xl font-bold">AgroTech</span>
+                <span className="text-2xl font-bold">{t('footer.companyName', 'AgroTech')}</span>
               </div>
               <p className="text-primary-foreground/80 mb-6 leading-relaxed">
-                Empowering farmers with cutting-edge technology and data-driven insights 
-                for sustainable and profitable agriculture.
+                {t('footer.companyDescription', 'Empowering farmers with cutting-edge technology and data-driven insights for sustainable and profitable agriculture.')}
               </p>
               
               {/* Contact Info */}
               <div className="space-y-3">
                 <div className="flex items-center space-x-3">
                   <Mail className="h-4 w-4 text-accent" />
-                  <span className="text-sm text-primary-foreground/80">mobo@kgpian.iitkgp.ac.in</span>
+                  <span className="text-sm text-primary-foreground/80">{t('footer.contact.email', 'mobo@kgpian.iitkgp.ac.in')}</span>
                 </div>
                 <div className="flex items-center space-x-3">
                   <Phone className="h-4 w-4 text-accent" />
-                  <span className="text-sm text-primary-foreground/80">+91 7481848499</span>
+                  <span className="text-sm text-primary-foreground/80">{t('footer.contact.phone', '+91 7481848499')}</span>
                 </div>
                 <div className="flex items-center space-x-3">
                   <MapPin className="h-4 w-4 text-accent" />
-                  <span className="text-sm text-primary-foreground/80">IIT Kharagpur</span>
+                  <span className="text-sm text-primary-foreground/80">{t('footer.contact.address', 'IIT Kharagpur')}</span>
                 </div>
               </div>
             </div>
 
             {/* Services */}
             <div>
-              <h3 className="text-lg font-semibold mb-4">Services</h3>
+              <h3 className="text-lg font-semibold mb-4">{t('footer.sections.services.title', 'Services')}</h3>
               <ul className="space-y-2">
                 {footerLinks.services.map((link) => (
                   <li key={link.name}>
@@ -84,7 +85,7 @@ const Footer = () => {
 
             {/* Company */}
             <div>
-              <h3 className="text-lg font-semibold mb-4">Company</h3>
+              <h3 className="text-lg font-semibold mb-4">{t('footer.sections.company.title', 'Company')}</h3>
               <ul className="space-y-2">
                 {footerLinks.company.map((link) => (
                   <li key={link.name}>
@@ -101,7 +102,7 @@ const Footer = () => {
 
             {/* Support */}
             <div>
-              <h3 className="text-lg font-semibold mb-4">Support</h3>
+              <h3 className="text-lg font-semibold mb-4">{t('footer.sections.support.title', 'Support')}</h3>
               <ul className="space-y-2 mb-6">
                 {footerLinks.support.map((link) => (
                   <li key={link.name}>
@@ -117,7 +118,7 @@ const Footer = () => {
 
               {/* Social Links */}
               <div>
-                <h4 className="font-semibold mb-3">Follow Us</h4>
+                <h4 className="font-semibold mb-3">{t('footer.followUs', 'Follow Us')}</h4>
                 <div className="flex space-x-3">
                   {socialLinks.map((social) => (
                     <a
@@ -139,17 +140,17 @@ const Footer = () => {
         <div className="border-t border-primary-foreground/20 py-6">
           <div className="flex flex-col md:flex-row justify-between items-center">
             <p className="text-primary-foreground/60 text-sm">
-              © {currentYear} AgroTech. All rights reserved.
+              © {currentYear} {t('footer.copyright', 'AgroTech. All rights reserved.')}
             </p>
             <div className="flex space-x-6 mt-4 md:mt-0">
               <a href="/privacy" className="text-primary-foreground/60 hover:text-accent text-sm transition-colors">
-                Privacy Policy
+                {t('footer.sections.company.links.privacy', 'Privacy Policy')}
               </a>
               <a href="/terms" className="text-primary-foreground/60 hover:text-accent text-sm transition-colors">
-                Terms of Service
+                {t('footer.sections.company.links.termsOfService', 'Terms of Service')}
               </a>
               <a href="/cookies" className="text-primary-foreground/60 hover:text-accent text-sm transition-colors">
-                Cookie Policy
+                {t('footer.sections.company.links.cookiePolicy', 'Cookie Policy')}
               </a>
             </div>
           </div>
