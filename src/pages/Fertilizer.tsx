@@ -62,7 +62,7 @@ const Fertilizer = () => {
         'Based on your soil conditions, your field requires balanced nutrition management.',
         'Current nitrogen levels are adequate, but phosphorus needs enhancement.',
         'Potassium levels are within optimal range for crop development.',
-        `Soil pH of ${formData.pH || '6.5'} is ${parseFloat(formData.pH || '6.5') < 6.0 ? 'slightly acidic' : parseFloat(formData.pH || '6.5') > 7.5 ? 'slightly alkaline' : 'optimal'} for the selected crop type.`,
+        `${t('fertilizer.phLabel', 'pH')} ${formData.pH || '6.5'} ${parseFloat(formData.pH || '6.5') < 6.0 ? t('fertilizer.acidic', 'slightly acidic') : parseFloat(formData.pH || '6.5') > 7.5 ? t('fertilizer.alkaline', 'slightly alkaline') : t('fertilizer.optimal', 'optimal')} ${t('fertilizer.forSelectedCrop', 'for the selected crop type')}.`,
         'Consider organic matter incorporation to improve soil structure.'
       ],
       fertilizers: {
@@ -233,14 +233,14 @@ const Fertilizer = () => {
 
                   {/* pH */}
                   <div className="space-y-2">
-                    <Label htmlFor="pH" className="text-foreground font-medium">{t('fertilizer.soilPh', 'Soil pH')}</Label>
+                    <Label htmlFor="pH" className="text-foreground font-medium">{t('fertilizer.pH', 'Soil pH')}</Label>
                     <Input
                       id="pH"
                       type="number"
                       step="0.1"
                       min="0"
                       max="14"
-                      placeholder={t('fertilizer.soilPhPlaceholder', 'e.g., 6.5')}
+                      placeholder={t('fertilizer.pHPlaceholder', 'e.g., 6.5')}
                       value={formData.pH}
                       onChange={(e) => handleInputChange('pH', e.target.value)}
                       required
