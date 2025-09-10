@@ -6,8 +6,11 @@ import { Textarea } from '@/components/ui/textarea';
 import { useState } from 'react';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
+import { useTranslation } from 'react-i18next';
 
 const PlantDisease = () => {
+  const { t } = useTranslation();
+  
   const [activeInput, setActiveInput] = useState<string | null>(null);
   const [textInput, setTextInput] = useState('');
   const [showResults, setShowResults] = useState(false);
@@ -47,13 +50,12 @@ const PlantDisease = () => {
             <div className="flex items-center mb-4">
               <a href="/" className="inline-flex items-center text-white/80 hover:text-white">
                 <ArrowLeft className="h-5 w-5 mr-2" />
-                Back to Home
+                {t('plantDisease.backToHome', 'Back to Home')}
               </a>
             </div>
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">Plant Disease & Pest Control</h1>
+            <h1 className="text-4xl md:text-5xl font-bold mb-4">{t('plantDisease.title', 'Plant Disease & Pest Control')}</h1>
             <p className="text-xl text-white/90 max-w-3xl">
-              Quickly identify plant diseases and pests through image, voice, or text input. 
-              Get the name of the pest/disease and recommended solutions instantly.
+              {t('plantDisease.description', 'Identify and treat plant diseases and pest infestations with AI-powered diagnosis and targeted recommendations.')}
             </p>
           </div>
         </div>
@@ -74,10 +76,10 @@ const PlantDisease = () => {
               >
                 <CardHeader className="text-center pb-2">
                   <Upload className="h-10 w-10 text-primary mx-auto" />
-                  <CardTitle className="text-lg mt-2">Upload Image</CardTitle>
+                  <CardTitle className="text-lg mt-2">{t('plantDisease.imageUpload', 'Image Upload')}</CardTitle>
                 </CardHeader>
                 <CardContent className="text-center">
-                  <CardDescription>Upload a photo of your plant</CardDescription>
+                  <CardDescription>{t('plantDisease.uploadPhoto', 'Upload a photo of your plant')}</CardDescription>
                 </CardContent>
               </Card>
               
@@ -88,10 +90,10 @@ const PlantDisease = () => {
               >
                 <CardHeader className="text-center pb-2">
                   <Camera className="h-10 w-10 text-primary mx-auto" />
-                  <CardTitle className="text-lg mt-2">Capture Image</CardTitle>
+                  <CardTitle className="text-lg mt-2">{t('plantDisease.camera', 'Camera')}</CardTitle>
                 </CardHeader>
                 <CardContent className="text-center">
-                  <CardDescription>Take a photo with your camera</CardDescription>
+                  <CardDescription>{t('plantDisease.takePhoto', 'Take a photo with your camera')}</CardDescription>
                 </CardContent>
               </Card>
               
@@ -102,10 +104,10 @@ const PlantDisease = () => {
               >
                 <CardHeader className="text-center pb-2">
                   <Mic className="h-10 w-10 text-primary mx-auto" />
-                  <CardTitle className="text-lg mt-2">Voice Input</CardTitle>
+                  <CardTitle className="text-lg mt-2">{t('plantDisease.voiceInput', 'Voice Input')}</CardTitle>
                 </CardHeader>
                 <CardContent className="text-center">
-                  <CardDescription>Describe the symptoms by voice</CardDescription>
+                  <CardDescription>{t('plantDisease.describeByVoice', 'Describe the symptoms by voice')}</CardDescription>
                 </CardContent>
               </Card>
               
@@ -116,10 +118,10 @@ const PlantDisease = () => {
               >
                 <CardHeader className="text-center pb-2">
                   <Leaf className="h-10 w-10 text-primary mx-auto" />
-                  <CardTitle className="text-lg mt-2">Text Input</CardTitle>
+                  <CardTitle className="text-lg mt-2">{t('plantDisease.textInput', 'Text Input')}</CardTitle>
                 </CardHeader>
                 <CardContent className="text-center">
-                  <CardDescription>Type the symptoms you observe</CardDescription>
+                  <CardDescription>{t('plantDisease.typeSymptoms', 'Type the symptoms you observe')}</CardDescription>
                 </CardContent>
               </Card>
             </div>
@@ -128,11 +130,11 @@ const PlantDisease = () => {
             <div className="mb-8">
               {activeInput === 'upload' && (
                 <div className="bg-white p-6 rounded-lg shadow-sm">
-                  <h3 className="font-medium mb-4">Upload an image of your plant</h3>
+                  <h3 className="font-medium mb-4">{t('plantDisease.uploadImageTitle', 'Upload an image of your plant')}</h3>
                   <div className="flex flex-col items-center justify-center border-2 border-dashed border-gray-300 rounded-lg p-6 mb-4">
                     <Upload className="h-12 w-12 text-gray-400 mb-2" />
                     <p className="text-sm text-gray-500 mb-2">
-                      {file ? file.name : 'Drag and drop your image here, or click to browse'}
+                      {file ? file.name : t('plantDisease.dragDropImage', 'Drag and drop your image here, or click to browse')}
                     </p>
                     <Input 
                       type="file" 
@@ -146,12 +148,12 @@ const PlantDisease = () => {
               
               {activeInput === 'capture' && (
                 <div className="bg-white p-6 rounded-lg shadow-sm">
-                  <h3 className="font-medium mb-4">Take a photo with your camera</h3>
+                  <h3 className="font-medium mb-4">{t('plantDisease.takePhotoTitle', 'Take a photo with your camera')}</h3>
                   <div className="flex flex-col items-center justify-center border-2 border-dashed border-gray-300 rounded-lg p-6 mb-4">
                     <Camera className="h-12 w-12 text-gray-400 mb-2" />
-                    <p className="text-sm text-gray-500 mb-4">Click the button below to access your camera</p>
+                    <p className="text-sm text-gray-500 mb-4">{t('plantDisease.cameraButtonInfo', 'Click the button below to access your camera')}</p>
                     <Button variant="outline">
-                      <Camera className="mr-2" /> Open Camera
+                      <Camera className="mr-2" /> {t('plantDisease.openCamera', 'Open Camera')}
                     </Button>
                   </div>
                 </div>
@@ -159,12 +161,12 @@ const PlantDisease = () => {
               
               {activeInput === 'voice' && (
                 <div className="bg-white p-6 rounded-lg shadow-sm">
-                  <h3 className="font-medium mb-4">Describe the symptoms by voice</h3>
+                  <h3 className="font-medium mb-4">{t('plantDisease.voiceDescriptionTitle', 'Describe the symptoms by voice')}</h3>
                   <div className="flex flex-col items-center justify-center border-2 border-dashed border-gray-300 rounded-lg p-6 mb-4">
                     <Mic className="h-12 w-12 text-gray-400 mb-2" />
-                    <p className="text-sm text-gray-500 mb-4">Click the button and start speaking</p>
+                    <p className="text-sm text-gray-500 mb-4">{t('plantDisease.voiceButtonInfo', 'Click the button and start speaking')}</p>
                     <Button variant="outline">
-                      <Mic className="mr-2" /> Start Recording
+                      <Mic className="mr-2" /> {t('plantDisease.startRecording', 'Start Recording')}
                     </Button>
                   </div>
                 </div>
@@ -172,9 +174,9 @@ const PlantDisease = () => {
               
               {activeInput === 'text' && (
                 <div className="bg-white p-6 rounded-lg shadow-sm">
-                  <h3 className="font-medium mb-4">Describe the symptoms you observe</h3>
+                  <h3 className="font-medium mb-4">{t('plantDisease.textDescriptionTitle', 'Describe the symptoms you observe')}</h3>
                   <Textarea 
-                    placeholder="Example: Yellow spots on tomato leaves, curling edges, small white insects underneath..."
+                    placeholder={t('plantDisease.textPlaceholder', 'Example: Yellow spots on tomato leaves, curling edges, small white insects underneath...')}
                     className="min-h-[120px] mb-4"
                     value={textInput}
                     onChange={(e) => setTextInput(e.target.value)}

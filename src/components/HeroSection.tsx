@@ -55,15 +55,15 @@ const HeroSection = () => {
         
         <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8 max-w-3xl mx-auto">
           <div className="text-center">
-            <div className="text-3xl font-bold text-accent">{t('hero.stats.activeFarmersValue', '50K+')}</div>
+            <div className="text-3xl font-bold text-accent">50K+</div>
             <div className="text-white/80">{t('hero.stats.activeFarmers')}</div>
           </div>
           <div className="text-center">
-            <div className="text-3xl font-bold text-accent">{t('hero.stats.acresMonitoredValue', '1M+')}</div>
+            <div className="text-3xl font-bold text-accent">1M+</div>
             <div className="text-white/80">{t('hero.stats.acresMonitored')}</div>
           </div>
           <div className="text-center">
-            <div className="text-3xl font-bold text-accent">{t('hero.stats.uptimeGuaranteeValue', '99%')}</div>
+            <div className="text-3xl font-bold text-accent">99%</div>
             <div className="text-white/80">{t('hero.stats.uptimeGuarantee')}</div>
           </div>
         </div>

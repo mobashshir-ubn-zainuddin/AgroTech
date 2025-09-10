@@ -90,6 +90,45 @@
       "button": "Get Started Today"
     }
   },
+  "marketPrice": {
+    "title": "Market Price Analytics",
+    "backToHome": "Back to Home",
+    "description": "Stay ahead with real time market prices, comprehensive analytics, and data-driven insights for all major crops and agricultural commodities."
+  },
+  "cropAdvisory": {
+    "title": "Crop Advisory",
+    "backToHome": "Back to Home",
+    "description": "Get personalized crop recommendations and expert advice tailored to your specific farming conditions."
+  },
+  "fertilizer": {
+    "title": "Fertilizer & Soil Health",
+    "backToHome": "Back to Home",
+    "description": "Optimize your soil nutrition with personalized fertilizer recommendations based on soil analysis."
+  },
+  "plantDisease": {
+    "title": "Plant Disease & Pest Control",
+    "backToHome": "Back to Home",
+    "description": "Identify and treat plant diseases and pest infestations with AI-powered diagnosis and targeted recommendations.",
+    "imageUpload": "Image Upload",
+    "uploadPhoto": "Upload a photo of your plant",
+    "camera": "Camera",
+    "takePhoto": "Take a photo with your camera",
+    "voiceInput": "Voice Input",
+    "describeByVoice": "Describe the symptoms by voice",
+    "textInput": "Text Input",
+    "typeSymptoms": "Type the symptoms you observe",
+    "uploadImageTitle": "Upload an image of your plant",
+    "dragDropImage": "Drag and drop your image here, or click to browse",
+    "takePhotoTitle": "Take a photo with your camera",
+    "cameraButtonInfo": "Click the button below to access your camera",
+    "openCamera": "Open Camera",
+    "voiceDescriptionTitle": "Describe the symptoms by voice",
+    "voiceButtonInfo": "Click the button and start speaking",
+    "startRecording": "Start Recording",
+    "textDescriptionTitle": "Describe the symptoms you observe",
+    "textPlaceholder": "Example: Yellow spots on tomato leaves, curling edges, small white insects underneath...",
+    "getResults": "Get Results"
+  },
   "footer": {
     "companyName": "AgroTech",
     "companyDescription": "Empowering farmers with cutting-edge technology and data-driven insights for sustainable and profitable agriculture.",

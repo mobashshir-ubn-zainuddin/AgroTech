@@ -7,6 +7,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { useState } from 'react';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
+import { useTranslation } from 'react-i18next';
 
 interface FormData {
   seasonType: string;
@@ -22,6 +23,8 @@ interface FormData {
 }
 
 const CropAdvisory = () => {
+  const { t } = useTranslation();
+  
   const [formData, setFormData] = useState<FormData>({
     seasonType: '',
     fieldArea: '',

@@ -103,12 +103,12 @@ const ServicesSection = () => {
         {/* Bottom CTA */}
         <div className={`text-center mt-16 ${isVisible ? 'fade-in-up animate stagger-4' : 'fade-in-up'}`}>
           <div className="bg-gradient-to-r from-primary to-accent p-8 rounded-2xl text-white">
-            <h3 className="text-3xl font-bold mb-4">{t('services.cta.title', 'Ready to Transform Your Farm?')}</h3>
+            <h3 className="text-3xl font-bold mb-4">Ready to Transform Your Farm?</h3>
             <p className="text-xl mb-6 text-white/90">
-              {t('services.cta.description', 'Join thousands of farmers who are already using our platform to optimize their operations.')}
+              Join thousands of farmers who are already using our platform to optimize their operations.
             </p>
             <Button className="bg-white text-primary hover:bg-white/90 px-8 py-3 font-semibold">
-              {t('services.cta.button', 'Get Started Today')}
+              Get Started Today
             </Button>
           </div>
         </div>

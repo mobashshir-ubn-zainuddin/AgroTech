@@ -144,13 +144,13 @@ const Footer = () => {
             </p>
             <div className="flex space-x-6 mt-4 md:mt-0">
               <a href="/privacy" className="text-primary-foreground/60 hover:text-accent text-sm transition-colors">
-                {t('footer.sections.company.links.privacy', 'Privacy Policy')}
+                {t('footer.links.company.privacy', 'Privacy Policy')}
               </a>
               <a href="/terms" className="text-primary-foreground/60 hover:text-accent text-sm transition-colors">
-                {t('footer.sections.company.links.termsOfService', 'Terms of Service')}
+                {t('footer.links.company.termsOfService', 'Terms of Service')}
               </a>
               <a href="/cookies" className="text-primary-foreground/60 hover:text-accent text-sm transition-colors">
-                {t('footer.sections.company.links.cookiePolicy', 'Cookie Policy')}
+                {t('footer.links.company.cookiePolicy', 'Cookie Policy')}
               </a>
             </div>
           </div>

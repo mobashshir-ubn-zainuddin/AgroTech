@@ -1,13 +1,10 @@
 import { useState, useEffect } from 'react';
 import { Menu, X, Sprout } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { useTranslation } from 'react-i18next';
-import LanguageSelector from './LanguageSelector';
 
 const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const { t } = useTranslation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -19,11 +16,11 @@ const Navigation = () => {
   }, []);
 
   const navItems = [
-    { name: t('navbar.home'), href: '/' },
-    { name: t('navbar.marketPrice'), href: '/market-price' },
-    { name: t('navbar.fertilizer'), href: '/fertilizer' },
-    { name: t('navbar.cropAdvisory'), href: '/crop-advisory' },
-    { name: t('navbar.pestControl'), href: '/plant-disease' },
+    { name: 'Home', href: '/' },
+    { name: 'Market Price', href: '/market-price' },
+    { name: 'Fertilizer & Soil Health', href: '/fertilizer' },
+    { name: 'Crop Advisory', href: '/crop-advisory' },
+    { name: 'Plant Disease & Pest Control', href: '/plant-disease' },
   ];
 
   return (
@@ -41,8 +38,6 @@ const Navigation = () => {
           {/* Desktop Navigation */}
           <div className="hidden md:block">
             <div className="ml-10 flex items-baseline space-x-4">
-              {/* Language Selector */}
-              <LanguageSelector />
               {navItems.map((item) => (
                 <a
                   key={item.name}
@@ -77,10 +72,6 @@ const Navigation = () => {
       {isMobileMenuOpen && (
         <div className="md:hidden bg-background/95 backdrop-blur-md border-t border-border">
           <div className="px-2 pt-2 pb-3 space-y-1">
-            {/* Language Selector */}
-            <div className="px-3 py-2 mb-2">
-              <LanguageSelector />
-            </div>
             {navItems.map((item) => (
               <a
                 key={item.name}

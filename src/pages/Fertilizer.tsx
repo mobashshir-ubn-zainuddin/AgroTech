@@ -6,6 +6,7 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
+import { useTranslation } from 'react-i18next';
 
 interface FormData {
   cropType: string;
@@ -21,6 +22,8 @@ interface FormData {
 }
 
 const Fertilizer = () => {
+  const { t } = useTranslation();
+  
   const [formData, setFormData] = useState<FormData>({
     cropType: '',
     fieldArea: '',
