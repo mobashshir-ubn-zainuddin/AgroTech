@@ -105,17 +105,17 @@ const Fertilizer = () => {
             <div className="max-w-4xl mx-auto">
               <form onSubmit={handleSubmit} className="bg-card rounded-xl shadow-lg p-8 border border-border">
                 <h2 className="text-3xl font-bold text-foreground mb-8 text-center">
-                  Soil Analysis & Fertilizer Calculator
+                  {t('fertilizer.formTitle', 'Soil Analysis & Fertilizer Calculator')}
                 </h2>
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {/* Crop Type */}
                   <div className="space-y-2">
-                    <Label htmlFor="cropType" className="text-foreground font-medium">Crop Type</Label>
+                    <Label htmlFor="cropType" className="text-foreground font-medium">{t('fertilizer.cropType', 'Crop Type')}</Label>
                     <Input
                       id="cropType"
                       type="text"
-                      placeholder="e.g., Wheat, Rice, Corn"
+                      placeholder={t('fertilizer.cropTypePlaceholder', 'e.g., Wheat, Rice, Corn')}
                       value={formData.cropType}
                       onChange={(e) => handleInputChange('cropType', e.target.value)}
                       required
@@ -124,11 +124,11 @@ const Fertilizer = () => {
 
                   {/* Field Area */}
                   <div className="space-y-2">
-                    <Label htmlFor="fieldArea" className="text-foreground font-medium">Area of Field (hectares)</Label>
+                    <Label htmlFor="fieldArea" className="text-foreground font-medium">{t('fertilizer.fieldArea', 'Area of Field (hectares)')}</Label>
                     <Input
                       id="fieldArea"
                       type="number"
-                      placeholder="e.g., 2.5"
+                      placeholder={t('fertilizer.fieldAreaPlaceholder', 'e.g., 2.5')}
                       value={formData.fieldArea}
                       onChange={(e) => handleInputChange('fieldArea', e.target.value)}
                       required
@@ -137,11 +137,11 @@ const Fertilizer = () => {
 
                   {/* Temperature */}
                   <div className="space-y-2">
-                    <Label htmlFor="temperature" className="text-foreground font-medium">Temperature (°C)</Label>
+                    <Label htmlFor="temperature" className="text-foreground font-medium">{t('fertilizer.temperature', 'Temperature (°C)')}</Label>
                     <Input
                       id="temperature"
                       type="number"
-                      placeholder="e.g., 25"
+                      placeholder={t('fertilizer.temperaturePlaceholder', 'e.g., 25')}
                       value={formData.temperature}
                       onChange={(e) => handleInputChange('temperature', e.target.value)}
                       required
@@ -150,11 +150,11 @@ const Fertilizer = () => {
 
                   {/* Humidity */}
                   <div className="space-y-2">
-                    <Label htmlFor="humidity" className="text-foreground font-medium">Humidity (%)</Label>
+                    <Label htmlFor="humidity" className="text-foreground font-medium">{t('fertilizer.humidity', 'Humidity (%)')}</Label>
                     <Input
                       id="humidity"
                       type="number"
-                      placeholder="e.g., 65"
+                      placeholder={t('fertilizer.humidityPlaceholder', 'e.g., 65')}
                       value={formData.humidity}
                       onChange={(e) => handleInputChange('humidity', e.target.value)}
                       required
@@ -163,11 +163,11 @@ const Fertilizer = () => {
 
                   {/* Moisture */}
                   <div className="space-y-2">
-                    <Label htmlFor="moisture" className="text-foreground font-medium">Soil Moisture (%)</Label>
+                    <Label htmlFor="moisture" className="text-foreground font-medium">{t('fertilizer.soilMoisture', 'Soil Moisture (%)')}</Label>
                     <Input
                       id="moisture"
                       type="number"
-                      placeholder="e.g., 30"
+                      placeholder={t('fertilizer.soilMoisturePlaceholder', 'e.g., 30')}
                       value={formData.moisture}
                       onChange={(e) => handleInputChange('moisture', e.target.value)}
                       required
@@ -176,29 +176,29 @@ const Fertilizer = () => {
 
                   {/* Soil Type */}
                   <div className="space-y-2">
-                    <Label htmlFor="soilType" className="text-foreground font-medium">Soil Type</Label>
+                    <Label htmlFor="soilType" className="text-foreground font-medium">{t('fertilizer.soilType', 'Soil Type')}</Label>
                     <Select onValueChange={(value) => handleInputChange('soilType', value)} required>
                       <SelectTrigger>
-                        <SelectValue placeholder="Select soil type" />
+                        <SelectValue placeholder={t('fertilizer.selectSoilType', 'Select soil type')} />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="sandy">Sandy</SelectItem>
-                        <SelectItem value="loamy">Loamy</SelectItem>
-                        <SelectItem value="clay">Clay</SelectItem>
-                        <SelectItem value="silty">Silty</SelectItem>
-                        <SelectItem value="peaty">Peaty</SelectItem>
-                        <SelectItem value="chalky">Chalky</SelectItem>
+                        <SelectItem value="sandy">{t('fertilizer.soilTypes.sandy', 'Sandy')}</SelectItem>
+                        <SelectItem value="loamy">{t('fertilizer.soilTypes.loamy', 'Loamy')}</SelectItem>
+                        <SelectItem value="clay">{t('fertilizer.soilTypes.clay', 'Clay')}</SelectItem>
+                        <SelectItem value="silty">{t('fertilizer.soilTypes.silty', 'Silty')}</SelectItem>
+                        <SelectItem value="peaty">{t('fertilizer.soilTypes.peaty', 'Peaty')}</SelectItem>
+                        <SelectItem value="chalky">{t('fertilizer.soilTypes.chalky', 'Chalky')}</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
 
                   {/* Nitrogen */}
                   <div className="space-y-2">
-                    <Label htmlFor="nitrogen" className="text-foreground font-medium">Nitrogen - N (kg/ha)</Label>
+                    <Label htmlFor="nitrogen" className="text-foreground font-medium">{t('fertilizer.nitrogen', 'Nitrogen - N (kg/ha)')}</Label>
                     <Input
                       id="nitrogen"
                       type="number"
-                      placeholder="e.g., 50"
+                      placeholder={t('fertilizer.nitrogenPlaceholder', 'e.g., 50')}
                       value={formData.nitrogen}
                       onChange={(e) => handleInputChange('nitrogen', e.target.value)}
                       required
@@ -207,11 +207,11 @@ const Fertilizer = () => {
 
                   {/* Phosphorus */}
                   <div className="space-y-2">
-                    <Label htmlFor="phosphorus" className="text-foreground font-medium">Phosphorus - P (kg/ha)</Label>
+                    <Label htmlFor="phosphorus" className="text-foreground font-medium">{t('fertilizer.phosphorus', 'Phosphorus - P (kg/ha)')}</Label>
                     <Input
                       id="phosphorus"
                       type="number"
-                      placeholder="e.g., 20"
+                      placeholder={t('fertilizer.phosphorusPlaceholder', 'e.g., 20')}
                       value={formData.phosphorus}
                       onChange={(e) => handleInputChange('phosphorus', e.target.value)}
                       required
@@ -220,11 +220,11 @@ const Fertilizer = () => {
 
                   {/* Potassium */}
                   <div className="space-y-2">
-                    <Label htmlFor="potassium" className="text-foreground font-medium">Potassium - K (kg/ha)</Label>
+                    <Label htmlFor="potassium" className="text-foreground font-medium">{t('fertilizer.potassium', 'Potassium - K (kg/ha)')}</Label>
                     <Input
                       id="potassium"
                       type="number"
-                      placeholder="e.g., 30"
+                      placeholder={t('fertilizer.potassiumPlaceholder', 'e.g., 30')}
                       value={formData.potassium}
                       onChange={(e) => handleInputChange('potassium', e.target.value)}
                       required
@@ -233,14 +233,14 @@ const Fertilizer = () => {
 
                   {/* pH */}
                   <div className="space-y-2">
-                    <Label htmlFor="pH" className="text-foreground font-medium">Soil pH</Label>
+                    <Label htmlFor="pH" className="text-foreground font-medium">{t('fertilizer.soilPh', 'Soil pH')}</Label>
                     <Input
                       id="pH"
                       type="number"
                       step="0.1"
                       min="0"
                       max="14"
-                      placeholder="e.g., 6.5"
+                      placeholder={t('fertilizer.soilPhPlaceholder', 'e.g., 6.5')}
                       value={formData.pH}
                       onChange={(e) => handleInputChange('pH', e.target.value)}
                       required
@@ -251,7 +251,7 @@ const Fertilizer = () => {
                 <div className="mt-8 text-center">
                   <Button type="submit" className="btn-hero px-12">
                     <Target className="mr-2 h-5 w-5" />
-                    Get Advisory
+                    {t('fertilizer.getAdvisory', 'Get Advisory')}
                   </Button>
                 </div>
               </form>
@@ -268,7 +268,7 @@ const Fertilizer = () => {
                   <div className="flex items-center mb-6">
                     <CheckCircle className="h-8 w-8 text-accent mr-3" />
                     <h2 className="text-3xl font-bold text-foreground">
-                      Fertilizer Advisory Report
+                      {t('fertilizer.advisoryReport', 'Fertilizer Advisory Report')}
                     </h2>
                   </div>
 
@@ -280,16 +280,16 @@ const Fertilizer = () => {
                         <div className="bg-gradient-to-r from-primary/10 to-accent/10 p-6 rounded-lg">
                           <h3 className="text-xl font-semibold text-foreground mb-2 flex items-center">
                             <Leaf className="mr-2 h-5 w-5 text-primary" />
-                            Crop: {advisory.cropType}
+                            {t('fertilizer.crop', 'Crop')}: {advisory.cropType}
                           </h3>
                           <p className="text-muted-foreground">
-                            Area: {formData.fieldArea} hectares | Soil Type: {formData.soilType || 'Not specified'} | pH: {formData.pH || 'Not specified'}
+                            {t('fertilizer.area', 'Area')}: {formData.fieldArea} {t('fertilizer.hectares', 'hectares')} | {t('fertilizer.soilTypeLabel', 'Soil Type')}: {formData.soilType || t('fertilizer.notSpecified', 'Not specified')} | {t('fertilizer.phLabel', 'pH')}: {formData.pH || t('fertilizer.notSpecified', 'Not specified')}
                           </p>
                         </div>
 
                         {/* Recommendations */}
                         <div>
-                          <h3 className="text-xl font-semibold text-foreground mb-4">Agricultural Recommendations</h3>
+                          <h3 className="text-xl font-semibold text-foreground mb-4">{t('fertilizer.agriculturalRecommendations', 'Agricultural Recommendations')}</h3>
                           <div className="bg-muted/50 p-6 rounded-lg">
                             <ul className="space-y-2">
                               {advisory.recommendations.map((rec, index) => (
@@ -305,23 +305,23 @@ const Fertilizer = () => {
                         {/* Fertilizer Requirements */}
                         <div className="grid md:grid-cols-2 gap-6">
                           <div>
-                            <h3 className="text-xl font-semibold text-foreground mb-4">Fertilizer Requirements</h3>
+                            <h3 className="text-xl font-semibold text-foreground mb-4">{t('fertilizer.fertilizerRequirements', 'Fertilizer Requirements')}</h3>
                             <div className="space-y-3">
                               <div className="bg-card border border-border p-4 rounded-lg">
                                 <div className="flex justify-between">
-                                  <span className="font-medium text-foreground">DAP:</span>
+                                  <span className="font-medium text-foreground">{t('fertilizer.dap', 'DAP')}:</span>
                                   <span className="text-primary font-semibold">{advisory.fertilizers.dap}</span>
                                 </div>
                               </div>
                               <div className="bg-card border border-border p-4 rounded-lg">
                                 <div className="flex justify-between">
-                                  <span className="font-medium text-foreground">Urea:</span>
+                                  <span className="font-medium text-foreground">{t('fertilizer.urea', 'Urea')}:</span>
                                   <span className="text-primary font-semibold">{advisory.fertilizers.urea}</span>
                                 </div>
                               </div>
                               <div className="bg-card border border-border p-4 rounded-lg">
                                 <div className="flex justify-between">
-                                  <span className="font-medium text-foreground">Potash:</span>
+                                  <span className="font-medium text-foreground">{t('fertilizer.potash', 'Potash')}:</span>
                                   <span className="text-primary font-semibold">{advisory.fertilizers.potash}</span>
                                 </div>
                               </div>
@@ -329,23 +329,23 @@ const Fertilizer = () => {
                           </div>
 
                           <div>
-                            <h3 className="text-xl font-semibold text-foreground mb-4">Additional Nutrient Needs</h3>
+                            <h3 className="text-xl font-semibold text-foreground mb-4">{t('fertilizer.additionalNutrientNeeds', 'Additional Nutrient Needs')}</h3>
                             <div className="space-y-3">
                               <div className="bg-card border border-border p-4 rounded-lg">
                                 <div className="flex justify-between">
-                                  <span className="font-medium text-foreground">Nitrogen (N):</span>
+                                  <span className="font-medium text-foreground">{t('fertilizer.nitrogenFull', 'Nitrogen (N)')}:</span>
                                   <span className="text-accent font-semibold">{advisory.nutrients.nitrogen}</span>
                                 </div>
                               </div>
                               <div className="bg-card border border-border p-4 rounded-lg">
                                 <div className="flex justify-between">
-                                  <span className="font-medium text-foreground">Phosphorus (P):</span>
+                                  <span className="font-medium text-foreground">{t('fertilizer.phosphorusFull', 'Phosphorus (P)')}:</span>
                                   <span className="text-accent font-semibold">{advisory.nutrients.phosphorus}</span>
                                 </div>
                               </div>
                               <div className="bg-card border border-border p-4 rounded-lg">
                                 <div className="flex justify-between">
-                                  <span className="font-medium text-foreground">Potassium (K):</span>
+                                  <span className="font-medium text-foreground">{t('fertilizer.potassiumFull', 'Potassium (K)')}:</span>
                                   <span className="text-accent font-semibold">{advisory.nutrients.potassium}</span>
                                 </div>
                               </div>
@@ -357,7 +357,7 @@ const Fertilizer = () => {
                         <div className="text-center pt-6 border-t border-border">
                           <div className="flex flex-col sm:flex-row gap-4 justify-center">
                             <Button onClick={() => window.print()} className="btn-section">
-                              Print Report
+                              {t('fertilizer.printReport', 'Print Report')}
                             </Button>
                             <Button 
                               onClick={() => {
@@ -367,7 +367,7 @@ const Fertilizer = () => {
                               variant="outline"
                               className="border-primary text-primary hover:bg-primary hover:text-primary-foreground"
                             >
-                              New Analysis
+                              {t('fertilizer.newAnalysis', 'New Analysis')}
                             </Button>
                           </div>
                         </div>

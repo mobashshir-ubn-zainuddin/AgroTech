@@ -83,37 +83,37 @@ const CropAdvisory = () => {
         <div className="section-container py-12">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <form onSubmit={handleSubmit} className="bg-white rounded-lg shadow-lg p-6 md:p-8">
-              <h2 className="text-2xl font-bold mb-6 text-center">Enter Your Farm Details</h2>
+              <h2 className="text-2xl font-bold mb-6 text-center">{t('cropAdvisory.formTitle', 'Enter Your Farm Details')}</h2>
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* Season Type */}
                 <div className="space-y-2">
-                  <Label htmlFor="seasonType">Season Type</Label>
+                  <Label htmlFor="seasonType">{t('cropAdvisory.seasonType', 'Season Type')}</Label>
                   <Select 
                     value={formData.seasonType} 
                     onValueChange={(value) => handleSelectChange('seasonType', value)}
                   >
                     <SelectTrigger>
-                      <SelectValue placeholder="Select season" />
+                      <SelectValue placeholder={t('cropAdvisory.selectSeason', 'Select season')} />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="kharif">Kharif</SelectItem>
-                      <SelectItem value="rabi">Rabi</SelectItem>
-                      <SelectItem value="zaid">Zaid</SelectItem>
+                      <SelectItem value="kharif">{t('cropAdvisory.kharif', 'Kharif')}</SelectItem>
+                      <SelectItem value="rabi">{t('cropAdvisory.rabi', 'Rabi')}</SelectItem>
+                      <SelectItem value="zaid">{t('cropAdvisory.zaid', 'Zaid')}</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
                 
                 {/* Area of Field */}
                 <div className="space-y-2">
-                  <Label htmlFor="fieldArea">Area of Field (hectares)</Label>
+                  <Label htmlFor="fieldArea">{t('cropAdvisory.fieldArea', 'Area of Field (hectares)')}</Label>
                   <Input
                     id="fieldArea"
                     name="fieldArea"
                     type="number"
                     step="0.01"
                     min="0"
-                    placeholder="Enter area in hectares"
+                    placeholder={t('cropAdvisory.fieldAreaPlaceholder', 'Enter area in hectares')}
                     value={formData.fieldArea}
                     onChange={handleInputChange}
                     required
@@ -122,13 +122,13 @@ const CropAdvisory = () => {
                 
                 {/* Temperature */}
                 <div className="space-y-2">
-                  <Label htmlFor="temperature">Temperature (°C)</Label>
+                  <Label htmlFor="temperature">{t('cropAdvisory.temperature', 'Temperature (°C)')}</Label>
                   <Input
                     id="temperature"
                     name="temperature"
                     type="number"
                     step="0.1"
-                    placeholder="Enter temperature"
+                    placeholder={t('cropAdvisory.temperaturePlaceholder', 'Enter temperature')}
                     value={formData.temperature}
                     onChange={handleInputChange}
                     required
@@ -137,14 +137,14 @@ const CropAdvisory = () => {
                 
                 {/* Humidity */}
                 <div className="space-y-2">
-                  <Label htmlFor="humidity">Humidity (%)</Label>
+                  <Label htmlFor="humidity">{t('cropAdvisory.humidity', 'Humidity (%)')}</Label>
                   <Input
                     id="humidity"
                     name="humidity"
                     type="number"
                     min="0"
                     max="100"
-                    placeholder="Enter humidity percentage"
+                    placeholder={t('cropAdvisory.humidityPlaceholder', 'Enter humidity percentage')}
                     value={formData.humidity}
                     onChange={handleInputChange}
                     required
@@ -153,14 +153,14 @@ const CropAdvisory = () => {
                 
                 {/* Soil Moisture */}
                 <div className="space-y-2">
-                  <Label htmlFor="soilMoisture">Soil Moisture (%)</Label>
+                  <Label htmlFor="soilMoisture">{t('cropAdvisory.soilMoisture', 'Soil Moisture (%)')}</Label>
                   <Input
                     id="soilMoisture"
                     name="soilMoisture"
                     type="number"
                     min="0"
                     max="100"
-                    placeholder="Enter soil moisture percentage"
+                    placeholder={t('cropAdvisory.soilMoisturePlaceholder', 'Enter soil moisture percentage')}
                     value={formData.soilMoisture}
                     onChange={handleInputChange}
                     required
@@ -169,34 +169,34 @@ const CropAdvisory = () => {
                 
                 {/* Soil Type */}
                 <div className="space-y-2">
-                  <Label htmlFor="soilType">Soil Type</Label>
+                  <Label htmlFor="soilType">{t('cropAdvisory.soilType', 'Soil Type')}</Label>
                   <Select 
                     value={formData.soilType} 
                     onValueChange={(value) => handleSelectChange('soilType', value)}
                   >
                     <SelectTrigger>
-                      <SelectValue placeholder="Select soil type" />
+                      <SelectValue placeholder={t('cropAdvisory.selectSoilType', 'Select soil type')} />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="sandy">Sandy</SelectItem>
-                      <SelectItem value="loamy">Loamy</SelectItem>
-                      <SelectItem value="clay">Clay</SelectItem>
-                      <SelectItem value="silt">Silt</SelectItem>
-                      <SelectItem value="chalky">Chalky</SelectItem>
-                      <SelectItem value="peaty">Peaty</SelectItem>
+                      <SelectItem value="sandy">{t('cropAdvisory.sandy', 'Sandy')}</SelectItem>
+                      <SelectItem value="loamy">{t('cropAdvisory.loamy', 'Loamy')}</SelectItem>
+                      <SelectItem value="clay">{t('cropAdvisory.clay', 'Clay')}</SelectItem>
+                      <SelectItem value="silt">{t('cropAdvisory.silt', 'Silt')}</SelectItem>
+                      <SelectItem value="chalky">{t('cropAdvisory.chalky', 'Chalky')}</SelectItem>
+                      <SelectItem value="peaty">{t('cropAdvisory.peaty', 'Peaty')}</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
                 
                 {/* Nitrogen */}
                 <div className="space-y-2">
-                  <Label htmlFor="nitrogen">Nitrogen (N) (kg/ha)</Label>
+                  <Label htmlFor="nitrogen">{t('cropAdvisory.nitrogen', 'Nitrogen (N) (kg/ha)')}</Label>
                   <Input
                     id="nitrogen"
                     name="nitrogen"
                     type="number"
                     min="0"
-                    placeholder="Enter nitrogen content"
+                    placeholder={t('cropAdvisory.nitrogenPlaceholder', 'Enter nitrogen content')}
                     value={formData.nitrogen}
                     onChange={handleInputChange}
                     required
@@ -205,13 +205,13 @@ const CropAdvisory = () => {
                 
                 {/* Phosphorus */}
                 <div className="space-y-2">
-                  <Label htmlFor="phosphorus">Phosphorus (P) (kg/ha)</Label>
+                  <Label htmlFor="phosphorus">{t('cropAdvisory.phosphorus', 'Phosphorus (P) (kg/ha)')}</Label>
                   <Input
                     id="phosphorus"
                     name="phosphorus"
                     type="number"
                     min="0"
-                    placeholder="Enter phosphorus content"
+                    placeholder={t('cropAdvisory.phosphorusPlaceholder', 'Enter phosphorus content')}
                     value={formData.phosphorus}
                     onChange={handleInputChange}
                     required
@@ -220,13 +220,13 @@ const CropAdvisory = () => {
                 
                 {/* Potassium */}
                 <div className="space-y-2">
-                  <Label htmlFor="potassium">Potassium (K) (kg/ha)</Label>
+                  <Label htmlFor="potassium">{t('cropAdvisory.potassium', 'Potassium (K) (kg/ha)')}</Label>
                   <Input
                     id="potassium"
                     name="potassium"
                     type="number"
                     min="0"
-                    placeholder="Enter potassium content"
+                    placeholder={t('cropAdvisory.potassiumPlaceholder', 'Enter potassium content')}
                     value={formData.potassium}
                     onChange={handleInputChange}
                     required
@@ -235,7 +235,7 @@ const CropAdvisory = () => {
                 
                 {/* pH Level */}
                 <div className="space-y-2">
-                  <Label htmlFor="pH">pH Level (0-14)</Label>
+                  <Label htmlFor="pH">{t('cropAdvisory.pH', 'pH Level (0-14)')}</Label>
                   <Input
                     id="pH"
                     name="pH"
@@ -243,7 +243,7 @@ const CropAdvisory = () => {
                     step="0.1"
                     min="0"
                     max="14"
-                    placeholder="Enter pH level"
+                    placeholder={t('cropAdvisory.pHPlaceholder', 'Enter pH level')}
                     value={formData.pH}
                     onChange={handleInputChange}
                     required
@@ -253,7 +253,7 @@ const CropAdvisory = () => {
               
               <div className="mt-8 text-center">
                 <Button type="submit" className="w-full md:w-auto">
-                  Get Advisory
+                  {t('cropAdvisory.getAdvisory', 'Get Advisory')}
                 </Button>
               </div>
             </form>
@@ -269,8 +269,8 @@ const CropAdvisory = () => {
                   <div className="flex items-center gap-3">
                     <Sprout className="h-8 w-8 text-primary" />
                     <div>
-                      <CardTitle>Crop Advisory Results</CardTitle>
-                      <CardDescription>Based on your provided information</CardDescription>
+                      <CardTitle>{t('cropAdvisory.advisoryResults', 'Crop Advisory Results')}</CardTitle>
+                    <CardDescription>{t('cropAdvisory.basedOnInfo', 'Based on your provided information')}</CardDescription>
                     </div>
                   </div>
                 </CardHeader>
@@ -280,13 +280,13 @@ const CropAdvisory = () => {
                     <div>
                       <h3 className="text-xl font-semibold flex items-center gap-2">
                         <Leaf className="h-5 w-5 text-primary" /> 
-                        Recommended Crop
+                        {t('cropAdvisory.recommendedCrop', 'Recommended Crop')}
                       </h3>
                       <p className="text-lg font-medium mt-2 text-primary">Wheat</p>
                     </div>
                     
                     <div className="border-t pt-4">
-                      <h3 className="text-xl font-semibold mb-2">Advisory</h3>
+                      <h3 className="text-xl font-semibold mb-2">{t('cropAdvisory.advisory', 'Advisory')}</h3>
                       <p className="text-muted-foreground">
                         Suitable for sowing wheat under current soil and weather conditions. 
                         Apply balanced fertilizer based on soil test reports. The soil conditions 
@@ -295,7 +295,7 @@ const CropAdvisory = () => {
                     </div>
                     
                     <div className="bg-primary/5 p-4 rounded-lg">
-                      <h4 className="font-semibold mb-2">Farming Recommendations</h4>
+                      <h4 className="font-semibold mb-2">{t('cropAdvisory.farmingRecommendations', 'Farming Recommendations')}</h4>
                       <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
                         <li>Maintain soil moisture between 60-70% for optimal growth</li>
                         <li>Consider adding organic matter to improve soil structure</li>
@@ -308,9 +308,9 @@ const CropAdvisory = () => {
                 
                 <CardFooter className="flex justify-between border-t pt-6">
                   <p className="text-sm text-muted-foreground">
-                    This is a preliminary recommendation. Consult with local agricultural experts for detailed guidance.
+                    {t('cropAdvisory.disclaimer', 'This is a preliminary recommendation. Consult with local agricultural experts for detailed guidance.')}
                   </p>
-                  <Button variant="outline" onClick={() => window.print()}>Print Report</Button>
+                  <Button variant="outline" onClick={() => window.print()}>{t('cropAdvisory.printReport', 'Print Report')}</Button>
                 </CardFooter>
               </Card>
             </div>
