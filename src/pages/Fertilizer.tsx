@@ -1,9 +1,78 @@
-import { ArrowLeft, Leaf, TestTube, Zap } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowLeft, CheckCircle, Target, Leaf } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 
+interface FormData {
+  cropType: string;
+  fieldArea: string;
+  temperature: string;
+  humidity: string;
+  moisture: string;
+  soilType: string;
+  nitrogen: string;
+  phosphorus: string;
+  potassium: string;
+}
+
 const Fertilizer = () => {
+  const [formData, setFormData] = useState<FormData>({
+    cropType: '',
+    fieldArea: '',
+    temperature: '',
+    humidity: '',
+    moisture: '',
+    soilType: '',
+    nitrogen: '',
+    phosphorus: '',
+    potassium: ''
+  });
+
+  const [showAdvisory, setShowAdvisory] = useState(false);
+
+  const handleInputChange = (field: keyof FormData, value: string) => {
+    setFormData(prev => ({ ...prev, [field]: value }));
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setShowAdvisory(true);
+    // Smooth scroll to advisory section
+    setTimeout(() => {
+      document.getElementById('advisory-section')?.scrollIntoView({ 
+        behavior: 'smooth',
+        block: 'start'
+      });
+    }, 100);
+  };
+
+  const getSampleAdvisory = () => {
+    return {
+      cropType: formData.cropType || 'Wheat',
+      recommendations: [
+        'Based on your soil conditions, your field requires balanced nutrition management.',
+        'Current nitrogen levels are adequate, but phosphorus needs enhancement.',
+        'Potassium levels are within optimal range for crop development.',
+        'Soil pH appears to be suitable for the selected crop type.',
+        'Consider organic matter incorporation to improve soil structure.'
+      ],
+      fertilizers: {
+        dap: '120 kg/ha',
+        urea: '80 kg/ha',
+        potash: '60 kg/ha'
+      },
+      nutrients: {
+        nitrogen: '40 kg/ha additional',
+        phosphorus: '25 kg/ha additional',
+        potassium: '15 kg/ha additional'
+      }
+    };
+  };
+
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
@@ -13,65 +82,282 @@ const Fertilizer = () => {
         <div className="bg-gradient-to-r from-accent to-primary text-white py-16">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex items-center mb-4">
-              <a href="/" className="inline-flex items-center text-white/80 hover:text-white">
+              <a href="/" className="inline-flex items-center text-white/80 hover:text-white transition-colors">
                 <ArrowLeft className="h-5 w-5 mr-2" />
                 Back to Home
               </a>
             </div>
             <h1 className="text-4xl md:text-5xl font-bold mb-4">Fertilizer & Soil Health</h1>
             <p className="text-xl text-white/90 max-w-3xl">
-              Optimize your soil nutrition with precision fertilizer recommendations and comprehensive 
-              soil health monitoring for maximum crop yields.
+              Enter your field and soil details to get personalized fertilizer recommendations and soil health insights.
             </p>
           </div>
         </div>
 
-        {/* Coming Soon Content */}
+        {/* Input Form Section */}
         <div className="section-container">
           <div className="section-content">
-            <div className="text-center max-w-4xl mx-auto">
-              <div className="bg-gradient-to-br from-accent/10 to-primary/5 rounded-2xl p-12 mb-12">
-                <Leaf className="h-24 w-24 text-accent mx-auto mb-6" />
-                <h2 className="text-3xl font-bold text-foreground mb-4">
-                  Soil Health Platform Coming Soon
+            <div className="max-w-4xl mx-auto">
+              <form onSubmit={handleSubmit} className="bg-card rounded-xl shadow-lg p-8 border border-border">
+                <h2 className="text-3xl font-bold text-foreground mb-8 text-center">
+                  Soil Analysis & Fertilizer Calculator
                 </h2>
-                <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-                  Revolutionary soil analysis and fertilizer management system featuring:
-                </p>
                 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-                  <div className="bg-white rounded-lg p-6 shadow-lg">
-                    <TestTube className="h-12 w-12 text-accent mx-auto mb-4" />
-                    <h3 className="font-semibold text-foreground mb-2">Soil Analysis</h3>
-                    <p className="text-muted-foreground text-sm">
-                      Comprehensive testing for pH, nutrients, and soil composition
-                    </p>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {/* Crop Type */}
+                  <div className="space-y-2">
+                    <Label htmlFor="cropType" className="text-foreground font-medium">Crop Type</Label>
+                    <Input
+                      id="cropType"
+                      type="text"
+                      placeholder="e.g., Wheat, Rice, Corn"
+                      value={formData.cropType}
+                      onChange={(e) => handleInputChange('cropType', e.target.value)}
+                      required
+                    />
                   </div>
-                  
-                  <div className="bg-white rounded-lg p-6 shadow-lg">
-                    <Zap className="h-12 w-12 text-primary mx-auto mb-4" />
-                    <h3 className="font-semibold text-foreground mb-2">Smart Recommendations</h3>
-                    <p className="text-muted-foreground text-sm">
-                      AI-powered fertilizer suggestions based on crop and soil needs
-                    </p>
+
+                  {/* Field Area */}
+                  <div className="space-y-2">
+                    <Label htmlFor="fieldArea" className="text-foreground font-medium">Area of Field (hectares)</Label>
+                    <Input
+                      id="fieldArea"
+                      type="number"
+                      placeholder="e.g., 2.5"
+                      value={formData.fieldArea}
+                      onChange={(e) => handleInputChange('fieldArea', e.target.value)}
+                      required
+                    />
                   </div>
-                  
-                  <div className="bg-white rounded-lg p-6 shadow-lg">
-                    <Leaf className="h-12 w-12 text-accent mx-auto mb-4" />
-                    <h3 className="font-semibold text-foreground mb-2">Health Monitoring</h3>
-                    <p className="text-muted-foreground text-sm">
-                      Continuous tracking of soil health metrics and improvement plans
-                    </p>
+
+                  {/* Temperature */}
+                  <div className="space-y-2">
+                    <Label htmlFor="temperature" className="text-foreground font-medium">Temperature (°C)</Label>
+                    <Input
+                      id="temperature"
+                      type="number"
+                      placeholder="e.g., 25"
+                      value={formData.temperature}
+                      onChange={(e) => handleInputChange('temperature', e.target.value)}
+                      required
+                    />
+                  </div>
+
+                  {/* Humidity */}
+                  <div className="space-y-2">
+                    <Label htmlFor="humidity" className="text-foreground font-medium">Humidity (%)</Label>
+                    <Input
+                      id="humidity"
+                      type="number"
+                      placeholder="e.g., 65"
+                      value={formData.humidity}
+                      onChange={(e) => handleInputChange('humidity', e.target.value)}
+                      required
+                    />
+                  </div>
+
+                  {/* Moisture */}
+                  <div className="space-y-2">
+                    <Label htmlFor="moisture" className="text-foreground font-medium">Soil Moisture (%)</Label>
+                    <Input
+                      id="moisture"
+                      type="number"
+                      placeholder="e.g., 30"
+                      value={formData.moisture}
+                      onChange={(e) => handleInputChange('moisture', e.target.value)}
+                      required
+                    />
+                  </div>
+
+                  {/* Soil Type */}
+                  <div className="space-y-2">
+                    <Label htmlFor="soilType" className="text-foreground font-medium">Soil Type</Label>
+                    <Select onValueChange={(value) => handleInputChange('soilType', value)} required>
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select soil type" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="sandy">Sandy</SelectItem>
+                        <SelectItem value="loamy">Loamy</SelectItem>
+                        <SelectItem value="clay">Clay</SelectItem>
+                        <SelectItem value="silty">Silty</SelectItem>
+                        <SelectItem value="peaty">Peaty</SelectItem>
+                        <SelectItem value="chalky">Chalky</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  {/* Nitrogen */}
+                  <div className="space-y-2">
+                    <Label htmlFor="nitrogen" className="text-foreground font-medium">Nitrogen - N (kg/ha)</Label>
+                    <Input
+                      id="nitrogen"
+                      type="number"
+                      placeholder="e.g., 50"
+                      value={formData.nitrogen}
+                      onChange={(e) => handleInputChange('nitrogen', e.target.value)}
+                      required
+                    />
+                  </div>
+
+                  {/* Phosphorus */}
+                  <div className="space-y-2">
+                    <Label htmlFor="phosphorus" className="text-foreground font-medium">Phosphorus - P (kg/ha)</Label>
+                    <Input
+                      id="phosphorus"
+                      type="number"
+                      placeholder="e.g., 20"
+                      value={formData.phosphorus}
+                      onChange={(e) => handleInputChange('phosphorus', e.target.value)}
+                      required
+                    />
+                  </div>
+
+                  {/* Potassium */}
+                  <div className="space-y-2">
+                    <Label htmlFor="potassium" className="text-foreground font-medium">Potassium - K (kg/ha)</Label>
+                    <Input
+                      id="potassium"
+                      type="number"
+                      placeholder="e.g., 30"
+                      value={formData.potassium}
+                      onChange={(e) => handleInputChange('potassium', e.target.value)}
+                      required
+                    />
                   </div>
                 </div>
-                
-                <Button className="btn-hero">
-                  Get Early Access
-                </Button>
-              </div>
+
+                <div className="mt-8 text-center">
+                  <Button type="submit" className="btn-hero px-12">
+                    <Target className="mr-2 h-5 w-5" />
+                    Get Advisory
+                  </Button>
+                </div>
+              </form>
             </div>
           </div>
         </div>
+
+        {/* Advisory Output Section */}
+        {showAdvisory && (
+          <div id="advisory-section" className="section-container bg-gradient-to-br from-accent/5 to-primary/5">
+            <div className="section-content">
+              <div className="max-w-4xl mx-auto">
+                <div className="bg-card rounded-xl shadow-xl p-8 border border-border">
+                  <div className="flex items-center mb-6">
+                    <CheckCircle className="h-8 w-8 text-accent mr-3" />
+                    <h2 className="text-3xl font-bold text-foreground">
+                      Fertilizer Advisory Report
+                    </h2>
+                  </div>
+
+                  {(() => {
+                    const advisory = getSampleAdvisory();
+                    return (
+                      <div className="space-y-8">
+                        {/* Crop Information */}
+                        <div className="bg-gradient-to-r from-primary/10 to-accent/10 p-6 rounded-lg">
+                          <h3 className="text-xl font-semibold text-foreground mb-2 flex items-center">
+                            <Leaf className="mr-2 h-5 w-5 text-primary" />
+                            Crop: {advisory.cropType}
+                          </h3>
+                          <p className="text-muted-foreground">
+                            Area: {formData.fieldArea} hectares | Soil Type: {formData.soilType || 'Not specified'}
+                          </p>
+                        </div>
+
+                        {/* Recommendations */}
+                        <div>
+                          <h3 className="text-xl font-semibold text-foreground mb-4">Agricultural Recommendations</h3>
+                          <div className="bg-muted/50 p-6 rounded-lg">
+                            <ul className="space-y-2">
+                              {advisory.recommendations.map((rec, index) => (
+                                <li key={index} className="flex items-start text-foreground">
+                                  <span className="text-accent mr-2 font-bold">•</span>
+                                  {rec}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        </div>
+
+                        {/* Fertilizer Requirements */}
+                        <div className="grid md:grid-cols-2 gap-6">
+                          <div>
+                            <h3 className="text-xl font-semibold text-foreground mb-4">Fertilizer Requirements</h3>
+                            <div className="space-y-3">
+                              <div className="bg-card border border-border p-4 rounded-lg">
+                                <div className="flex justify-between">
+                                  <span className="font-medium text-foreground">DAP:</span>
+                                  <span className="text-primary font-semibold">{advisory.fertilizers.dap}</span>
+                                </div>
+                              </div>
+                              <div className="bg-card border border-border p-4 rounded-lg">
+                                <div className="flex justify-between">
+                                  <span className="font-medium text-foreground">Urea:</span>
+                                  <span className="text-primary font-semibold">{advisory.fertilizers.urea}</span>
+                                </div>
+                              </div>
+                              <div className="bg-card border border-border p-4 rounded-lg">
+                                <div className="flex justify-between">
+                                  <span className="font-medium text-foreground">Potash:</span>
+                                  <span className="text-primary font-semibold">{advisory.fertilizers.potash}</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <h3 className="text-xl font-semibold text-foreground mb-4">Additional Nutrient Needs</h3>
+                            <div className="space-y-3">
+                              <div className="bg-card border border-border p-4 rounded-lg">
+                                <div className="flex justify-between">
+                                  <span className="font-medium text-foreground">Nitrogen (N):</span>
+                                  <span className="text-accent font-semibold">{advisory.nutrients.nitrogen}</span>
+                                </div>
+                              </div>
+                              <div className="bg-card border border-border p-4 rounded-lg">
+                                <div className="flex justify-between">
+                                  <span className="font-medium text-foreground">Phosphorus (P):</span>
+                                  <span className="text-accent font-semibold">{advisory.nutrients.phosphorus}</span>
+                                </div>
+                              </div>
+                              <div className="bg-card border border-border p-4 rounded-lg">
+                                <div className="flex justify-between">
+                                  <span className="font-medium text-foreground">Potassium (K):</span>
+                                  <span className="text-accent font-semibold">{advisory.nutrients.potassium}</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Action Buttons */}
+                        <div className="text-center pt-6 border-t border-border">
+                          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                            <Button onClick={() => window.print()} className="btn-section">
+                              Print Report
+                            </Button>
+                            <Button 
+                              onClick={() => {
+                                setShowAdvisory(false);
+                                window.scrollTo({ top: 0, behavior: 'smooth' });
+                              }}
+                              variant="outline"
+                              className="border-primary text-primary hover:bg-primary hover:text-primary-foreground"
+                            >
+                              New Analysis
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })()}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
       </main>
       
       <Footer />
