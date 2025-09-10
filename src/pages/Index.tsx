@@ -7,7 +7,7 @@ import Footer from '@/components/Footer';
 const Index = () => {
   return (
     <div className="min-h-screen bg-background">
-      <Navigation />
+      <Navigation isHomePage={true} />
       <main>
         <HeroSection />
         <AboutSection />

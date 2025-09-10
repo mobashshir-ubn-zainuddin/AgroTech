@@ -60,7 +60,7 @@ const CropAdvisory = () => {
   };
   return (
     <div className="min-h-screen bg-background">
-      <Navigation />
+      <Navigation isHomePage={false} />
       
       <main className="pt-20">
         {/* Header */}

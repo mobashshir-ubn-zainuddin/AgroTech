@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { useTranslation } from 'react-i18next';
 import LanguageSelector from './LanguageSelector';
 
-const Navigation = () => {
+const Navigation = ({ isHomePage = false }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { t } = useTranslation();
@@ -32,8 +32,8 @@ const Navigation = () => {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <div className="flex items-center space-x-2">
-            <Sprout className={`h-8 w-8 ${isScrolled ? 'text-primary' : 'text-white'}`} />
-            <span className={`text-xl font-bold ${isScrolled ? 'text-foreground' : 'text-white'}`}>
+            <Sprout className={`h-8 w-8 ${isScrolled ? 'text-primary' : (isHomePage ? 'text-white' : 'text-primary')}`} />
+            <span className={`text-xl font-bold ${isScrolled ? (isHomePage ? 'text-foreground' : 'text-primary') : (isHomePage ? 'text-white' : 'text-primary')}`}>
               AgroTech
             </span>
           </div>
@@ -49,8 +49,8 @@ const Navigation = () => {
                   href={item.href}
                   className={`px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200 ${
                     isScrolled
-                      ? 'text-foreground hover:text-primary hover:bg-secondary/50'
-                      : 'text-white hover:text-accent hover:bg-white/10'
+                      ? (isHomePage ? 'text-foreground hover:text-primary hover:bg-secondary/50' : 'text-primary hover:text-primary/80 hover:bg-secondary/50')
+                      : (isHomePage ? 'text-white hover:text-accent hover:bg-white/10' : 'text-primary hover:text-primary/80 hover:bg-secondary/50')
                   }`}
                 >
                   {item.name}
@@ -65,7 +65,7 @@ const Navigation = () => {
               variant="ghost"
               size="sm"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className={isScrolled ? 'text-foreground' : 'text-white'}
+              className={isScrolled ? (isHomePage ? 'text-foreground' : 'text-primary') : (isHomePage ? 'text-white' : 'text-primary')}
             >
               {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </Button>
