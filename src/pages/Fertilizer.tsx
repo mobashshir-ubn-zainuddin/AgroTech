@@ -17,6 +17,7 @@ interface FormData {
   nitrogen: string;
   phosphorus: string;
   potassium: string;
+  pH: string;
 }
 
 const Fertilizer = () => {
@@ -29,7 +30,8 @@ const Fertilizer = () => {
     soilType: '',
     nitrogen: '',
     phosphorus: '',
-    potassium: ''
+    potassium: '',
+    pH: '',
   });
 
   const [showAdvisory, setShowAdvisory] = useState(false);
@@ -57,7 +59,7 @@ const Fertilizer = () => {
         'Based on your soil conditions, your field requires balanced nutrition management.',
         'Current nitrogen levels are adequate, but phosphorus needs enhancement.',
         'Potassium levels are within optimal range for crop development.',
-        'Soil pH appears to be suitable for the selected crop type.',
+        `Soil pH of ${formData.pH || '6.5'} is ${parseFloat(formData.pH || '6.5') < 6.0 ? 'slightly acidic' : parseFloat(formData.pH || '6.5') > 7.5 ? 'slightly alkaline' : 'optimal'} for the selected crop type.`,
         'Consider organic matter incorporation to improve soil structure.'
       ],
       fertilizers: {
@@ -225,6 +227,22 @@ const Fertilizer = () => {
                       required
                     />
                   </div>
+
+                  {/* pH */}
+                  <div className="space-y-2">
+                    <Label htmlFor="pH" className="text-foreground font-medium">Soil pH</Label>
+                    <Input
+                      id="pH"
+                      type="number"
+                      step="0.1"
+                      min="0"
+                      max="14"
+                      placeholder="e.g., 6.5"
+                      value={formData.pH}
+                      onChange={(e) => handleInputChange('pH', e.target.value)}
+                      required
+                    />
+                  </div>
                 </div>
 
                 <div className="mt-8 text-center">
@@ -262,7 +280,7 @@ const Fertilizer = () => {
                             Crop: {advisory.cropType}
                           </h3>
                           <p className="text-muted-foreground">
-                            Area: {formData.fieldArea} hectares | Soil Type: {formData.soilType || 'Not specified'}
+                            Area: {formData.fieldArea} hectares | Soil Type: {formData.soilType || 'Not specified'} | pH: {formData.pH || 'Not specified'}
                           </p>
                         </div>
 
