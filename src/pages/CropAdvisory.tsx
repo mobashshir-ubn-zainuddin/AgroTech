@@ -1,9 +1,60 @@
-import { ArrowLeft, MessageSquare, Calendar, Users } from 'lucide-react';
+import { ArrowLeft, Sprout, Leaf } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { useState } from 'react';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 
+interface FormData {
+  seasonType: string;
+  fieldArea: string;
+  temperature: string;
+  humidity: string;
+  soilMoisture: string;
+  soilType: string;
+  nitrogen: string;
+  phosphorus: string;
+  potassium: string;
+  pH: string;
+}
+
 const CropAdvisory = () => {
+  const [formData, setFormData] = useState<FormData>({
+    seasonType: '',
+    fieldArea: '',
+    temperature: '',
+    humidity: '',
+    soilMoisture: '',
+    soilType: '',
+    nitrogen: '',
+    phosphorus: '',
+    potassium: '',
+    pH: ''
+  });
+  
+  const [showAdvisory, setShowAdvisory] = useState(false);
+  
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({ ...prev, [name]: value }));
+  };
+  
+  const handleSelectChange = (name: keyof FormData, value: string) => {
+    setFormData(prev => ({ ...prev, [name]: value }));
+  };
+  
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setShowAdvisory(true);
+    
+    // Smooth scroll to results
+    setTimeout(() => {
+      document.getElementById('advisory-results')?.scrollIntoView({ behavior: 'smooth' });
+    }, 100);
+  };
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
@@ -18,60 +69,251 @@ const CropAdvisory = () => {
                 Back to Home
               </a>
             </div>
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">Crop Advisory Services</h1>
+            <h1 className="text-4xl md:text-5xl font-bold mb-4">Crop Advisory</h1>
             <p className="text-xl text-white/90 max-w-3xl">
-              Get expert guidance on crop selection, planting schedules, and farming best practices 
-              tailored to your specific location and conditions.
+              Get personalized crop recommendations based on your soil, weather, and nutrient details. 
+              Enter the information below to receive advisory guidance for optimal farming decisions.
             </p>
           </div>
         </div>
 
-        {/* Coming Soon Content */}
-        <div className="section-container">
-          <div className="section-content">
-            <div className="text-center max-w-4xl mx-auto">
-              <div className="bg-gradient-to-br from-primary/10 to-accent/5 rounded-2xl p-12 mb-12">
-                <MessageSquare className="h-24 w-24 text-primary mx-auto mb-6" />
-                <h2 className="text-3xl font-bold text-foreground mb-4">
-                  Expert Advisory Platform Coming Soon
-                </h2>
-                <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-                  Connect with agricultural experts and access personalized crop advisory services:
-                </p>
-                
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-                  <div className="bg-white rounded-lg p-6 shadow-lg">
-                    <Users className="h-12 w-12 text-primary mx-auto mb-4" />
-                    <h3 className="font-semibold text-foreground mb-2">Expert Consultation</h3>
-                    <p className="text-muted-foreground text-sm">
-                      One-on-one sessions with certified agricultural specialists
-                    </p>
-                  </div>
-                  
-                  <div className="bg-white rounded-lg p-6 shadow-lg">
-                    <Calendar className="h-12 w-12 text-accent mx-auto mb-4" />
-                    <h3 className="font-semibold text-foreground mb-2">Planting Calendar</h3>
-                    <p className="text-muted-foreground text-sm">
-                      Customized planting schedules based on climate and soil conditions
-                    </p>
-                  </div>
-                  
-                  <div className="bg-white rounded-lg p-6 shadow-lg">
-                    <MessageSquare className="h-12 w-12 text-primary mx-auto mb-4" />
-                    <h3 className="font-semibold text-foreground mb-2">24/7 Support</h3>
-                    <p className="text-muted-foreground text-sm">
-                      Round-the-clock assistance for urgent farming decisions
-                    </p>
-                  </div>
+        {/* Input Form Section */}
+        <div className="section-container py-12">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <form onSubmit={handleSubmit} className="bg-white rounded-lg shadow-lg p-6 md:p-8">
+              <h2 className="text-2xl font-bold mb-6 text-center">Enter Your Farm Details</h2>
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {/* Season Type */}
+                <div className="space-y-2">
+                  <Label htmlFor="seasonType">Season Type</Label>
+                  <Select 
+                    value={formData.seasonType} 
+                    onValueChange={(value) => handleSelectChange('seasonType', value)}
+                  >
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select season" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="kharif">Kharif</SelectItem>
+                      <SelectItem value="rabi">Rabi</SelectItem>
+                      <SelectItem value="zaid">Zaid</SelectItem>
+                    </SelectContent>
+                  </Select>
                 </div>
                 
-                <Button className="btn-hero">
-                  Schedule Consultation
+                {/* Area of Field */}
+                <div className="space-y-2">
+                  <Label htmlFor="fieldArea">Area of Field (hectares)</Label>
+                  <Input
+                    id="fieldArea"
+                    name="fieldArea"
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    placeholder="Enter area in hectares"
+                    value={formData.fieldArea}
+                    onChange={handleInputChange}
+                    required
+                  />
+                </div>
+                
+                {/* Temperature */}
+                <div className="space-y-2">
+                  <Label htmlFor="temperature">Temperature (°C)</Label>
+                  <Input
+                    id="temperature"
+                    name="temperature"
+                    type="number"
+                    step="0.1"
+                    placeholder="Enter temperature"
+                    value={formData.temperature}
+                    onChange={handleInputChange}
+                    required
+                  />
+                </div>
+                
+                {/* Humidity */}
+                <div className="space-y-2">
+                  <Label htmlFor="humidity">Humidity (%)</Label>
+                  <Input
+                    id="humidity"
+                    name="humidity"
+                    type="number"
+                    min="0"
+                    max="100"
+                    placeholder="Enter humidity percentage"
+                    value={formData.humidity}
+                    onChange={handleInputChange}
+                    required
+                  />
+                </div>
+                
+                {/* Soil Moisture */}
+                <div className="space-y-2">
+                  <Label htmlFor="soilMoisture">Soil Moisture (%)</Label>
+                  <Input
+                    id="soilMoisture"
+                    name="soilMoisture"
+                    type="number"
+                    min="0"
+                    max="100"
+                    placeholder="Enter soil moisture percentage"
+                    value={formData.soilMoisture}
+                    onChange={handleInputChange}
+                    required
+                  />
+                </div>
+                
+                {/* Soil Type */}
+                <div className="space-y-2">
+                  <Label htmlFor="soilType">Soil Type</Label>
+                  <Select 
+                    value={formData.soilType} 
+                    onValueChange={(value) => handleSelectChange('soilType', value)}
+                  >
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select soil type" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="sandy">Sandy</SelectItem>
+                      <SelectItem value="loamy">Loamy</SelectItem>
+                      <SelectItem value="clay">Clay</SelectItem>
+                      <SelectItem value="silt">Silt</SelectItem>
+                      <SelectItem value="chalky">Chalky</SelectItem>
+                      <SelectItem value="peaty">Peaty</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                
+                {/* Nitrogen */}
+                <div className="space-y-2">
+                  <Label htmlFor="nitrogen">Nitrogen (N) (kg/ha)</Label>
+                  <Input
+                    id="nitrogen"
+                    name="nitrogen"
+                    type="number"
+                    min="0"
+                    placeholder="Enter nitrogen content"
+                    value={formData.nitrogen}
+                    onChange={handleInputChange}
+                    required
+                  />
+                </div>
+                
+                {/* Phosphorus */}
+                <div className="space-y-2">
+                  <Label htmlFor="phosphorus">Phosphorus (P) (kg/ha)</Label>
+                  <Input
+                    id="phosphorus"
+                    name="phosphorus"
+                    type="number"
+                    min="0"
+                    placeholder="Enter phosphorus content"
+                    value={formData.phosphorus}
+                    onChange={handleInputChange}
+                    required
+                  />
+                </div>
+                
+                {/* Potassium */}
+                <div className="space-y-2">
+                  <Label htmlFor="potassium">Potassium (K) (kg/ha)</Label>
+                  <Input
+                    id="potassium"
+                    name="potassium"
+                    type="number"
+                    min="0"
+                    placeholder="Enter potassium content"
+                    value={formData.potassium}
+                    onChange={handleInputChange}
+                    required
+                  />
+                </div>
+                
+                {/* pH Level */}
+                <div className="space-y-2">
+                  <Label htmlFor="pH">pH Level (0-14)</Label>
+                  <Input
+                    id="pH"
+                    name="pH"
+                    type="number"
+                    step="0.1"
+                    min="0"
+                    max="14"
+                    placeholder="Enter pH level"
+                    value={formData.pH}
+                    onChange={handleInputChange}
+                    required
+                  />
+                </div>
+              </div>
+              
+              <div className="mt-8 text-center">
+                <Button type="submit" className="w-full md:w-auto">
+                  Get Advisory
                 </Button>
               </div>
-            </div>
+            </form>
           </div>
         </div>
+        
+        {/* Advisory Output Section */}
+        {showAdvisory && (
+          <div id="advisory-results" className="section-container py-12 bg-gray-50">
+            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+              <Card className="border-primary/20 shadow-lg hover:shadow-xl transition-shadow duration-300">
+                <CardHeader className="bg-gradient-to-r from-primary/10 to-accent/10">
+                  <div className="flex items-center gap-3">
+                    <Sprout className="h-8 w-8 text-primary" />
+                    <div>
+                      <CardTitle>Crop Advisory Results</CardTitle>
+                      <CardDescription>Based on your provided information</CardDescription>
+                    </div>
+                  </div>
+                </CardHeader>
+                
+                <CardContent className="pt-6">
+                  <div className="space-y-6">
+                    <div>
+                      <h3 className="text-xl font-semibold flex items-center gap-2">
+                        <Leaf className="h-5 w-5 text-primary" /> 
+                        Recommended Crop
+                      </h3>
+                      <p className="text-lg font-medium mt-2 text-primary">Wheat</p>
+                    </div>
+                    
+                    <div className="border-t pt-4">
+                      <h3 className="text-xl font-semibold mb-2">Advisory</h3>
+                      <p className="text-muted-foreground">
+                        Suitable for sowing wheat under current soil and weather conditions. 
+                        Apply balanced fertilizer based on soil test reports. The soil conditions 
+                        indicate good potential for wheat cultivation with proper management practices.
+                      </p>
+                    </div>
+                    
+                    <div className="bg-primary/5 p-4 rounded-lg">
+                      <h4 className="font-semibold mb-2">Farming Recommendations</h4>
+                      <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
+                        <li>Maintain soil moisture between 60-70% for optimal growth</li>
+                        <li>Consider adding organic matter to improve soil structure</li>
+                        <li>Monitor for common wheat pests such as aphids and rust</li>
+                        <li>Plan for irrigation during critical growth stages</li>
+                      </ul>
+                    </div>
+                  </div>
+                </CardContent>
+                
+                <CardFooter className="flex justify-between border-t pt-6">
+                  <p className="text-sm text-muted-foreground">
+                    This is a preliminary recommendation. Consult with local agricultural experts for detailed guidance.
+                  </p>
+                  <Button variant="outline" onClick={() => window.print()}>Print Report</Button>
+                </CardFooter>
+              </Card>
+            </div>
+          </div>
+        )}
       </main>
       
       <Footer />
