@@ -69,13 +69,12 @@ const CropAdvisory = () => {
             <div className="flex items-center mb-4">
               <a href="/" className="inline-flex items-center text-white/80 hover:text-white">
                 <ArrowLeft className="h-5 w-5 mr-2" />
-                Back to Home
+                {t('cropAdvisory.backToHome', 'Back to Home')}
               </a>
             </div>
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">Crop Advisory</h1>
+            <h1 className="text-4xl md:text-5xl font-bold mb-4">{t('cropAdvisory.title', 'Crop Advisory')}</h1>
             <p className="text-xl text-white/90 max-w-3xl">
-              Get personalized crop recommendations based on your soil, weather, and nutrient details. 
-              Enter the information below to receive advisory guidance for optimal farming decisions.
+              {t('cropAdvisory.description', 'Get personalized crop recommendations and expert advice tailored to your specific farming conditions.')}
             </p>
           </div>
         </div>

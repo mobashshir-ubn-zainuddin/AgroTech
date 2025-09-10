@@ -107,8 +107,8 @@ const AboutSection = () => {
                 <div className="flex items-center space-x-3">
                   <CheckCircle className="h-8 w-8 text-accent" />
                   <div>
-                    <div className="font-semibold text-foreground">Smart Monitoring</div>
-                    <div className="text-sm text-muted-foreground">Real-time crop health tracking</div>
+                    <div className="font-semibold text-foreground">{t('about.smartMonitoring.title', 'Smart Monitoring')}</div>
+                    <div className="text-sm text-muted-foreground">{t('about.smartMonitoring.description', 'Real-time crop health tracking')}</div>
                   </div>
                 </div>
               </div>

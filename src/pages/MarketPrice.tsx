@@ -23,6 +23,8 @@ import Footer from '@/components/Footer';
 import { useTranslation } from 'react-i18next';
 
 const MarketPrice = () => {
+  const { t } = useTranslation();
+  
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
@@ -34,12 +36,12 @@ const MarketPrice = () => {
             <div className="flex items-center mb-2">
               <a href="/" className="inline-flex items-center text-white/80 hover:text-white">
                 <ArrowLeft className="h-5 w-5 mr-2" />
-                Back to Home
+                {t('marketPrice.backToHome', 'Back to Home')}
               </a>
             </div>
-            <h1 className="text-3xl md:text-4xl font-bold mb-2">Market Price Analytics</h1>
+            <h1 className="text-3xl md:text-4xl font-bold mb-2">{t('marketPrice.title', 'Market Price Analytics')}</h1>
             <p className="text-lg text-white/90 max-w-3xl">
-              Stay ahead with real time market prices, comprehensive analytics, and data-driven insights for all major crops and agricultural commodities.
+              {t('marketPrice.description', 'Stay ahead with real time market prices, comprehensive analytics, and data-driven insights for all major crops and agricultural commodities.')}
             </p>
           </div>
         </div>

@@ -89,12 +89,12 @@ const Fertilizer = () => {
             <div className="flex items-center mb-4">
               <a href="/" className="inline-flex items-center text-white/80 hover:text-white transition-colors">
                 <ArrowLeft className="h-5 w-5 mr-2" />
-                Back to Home
+                {t('fertilizer.backToHome', 'Back to Home')}
               </a>
             </div>
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">Fertilizer & Soil Health</h1>
+            <h1 className="text-4xl md:text-5xl font-bold mb-4">{t('fertilizer.title', 'Fertilizer & Soil Health')}</h1>
             <p className="text-xl text-white/90 max-w-3xl">
-              Enter your field and soil details to get personalized fertilizer recommendations and soil health insights.
+              {t('fertilizer.description', 'Optimize your soil nutrition with personalized fertilizer recommendations based on soil analysis.')}
             </p>
           </div>
         </div>

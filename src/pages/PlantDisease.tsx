@@ -193,7 +193,7 @@ const PlantDisease = () => {
                   onClick={handleSubmit}
                   className="px-8 py-6 text-lg font-medium"
                 >
-                  Get Results
+                  {t('plantDisease.getResults', 'Get Results')}
                 </Button>
               </div>
             )}
