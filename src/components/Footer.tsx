@@ -52,15 +52,15 @@ const Footer = () => {
               <div className="space-y-3">
                 <div className="flex items-center space-x-3">
                   <Mail className="h-4 w-4 text-accent" />
-                  <span className="text-sm text-primary-foreground/80">contact@agrotech.com</span>
+                  <span className="text-sm text-primary-foreground/80">mobo@kgpian.iitkgp.ac.in</span>
                 </div>
                 <div className="flex items-center space-x-3">
                   <Phone className="h-4 w-4 text-accent" />
-                  <span className="text-sm text-primary-foreground/80">+1 (555) 123-4567</span>
+                  <span className="text-sm text-primary-foreground/80">+91 7481848499</span>
                 </div>
                 <div className="flex items-center space-x-3">
                   <MapPin className="h-4 w-4 text-accent" />
-                  <span className="text-sm text-primary-foreground/80">Agricultural Innovation Hub, CA</span>
+                  <span className="text-sm text-primary-foreground/80">IIT Kharagpur</span>
                 </div>
               </div>
             </div>
