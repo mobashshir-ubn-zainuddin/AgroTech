@@ -64,7 +64,7 @@ const PlantDisease = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="bg-gradient-to-br from-destructive/10 to-primary/5 rounded-2xl p-8 md:p-12">
             <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-6 text-center">
-              How would you like to identify your plant issue?
+              {t('plantDisease.identifyIssueQuestion', 'How would you like to identify your plant issue?')}
             </h2>
             
             {/* Input Options */}
