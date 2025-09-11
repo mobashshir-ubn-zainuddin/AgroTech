@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { MessageCircle, X, Mic, Plus, ArrowUp } from 'lucide-react';
+import { MessageCircle, X, Mic, Plus, ArrowUp, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { useTranslation } from 'react-i18next';
@@ -10,6 +10,7 @@ interface Message {
   sender: 'user' | 'bot';
   timestamp: Date;
   fileName?: string;
+  audioUrl?: string;
 }
 
 const ChatBot = () => {
@@ -22,8 +23,12 @@ const ChatBot = () => {
   });
   const [inputValue, setInputValue] = useState('');
   const [isExpanded, setIsExpanded] = useState(false);
+  const [isRecording, setIsRecording] = useState(false);
+  const [isProcessingVoice, setIsProcessingVoice] = useState(false);
   const chatContainerRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+  const audioChunksRef = useRef<Blob[]>([]);
 
   // Save messages to localStorage whenever they change
   useEffect(() => {
@@ -89,8 +94,129 @@ const ChatBot = () => {
     }, 1000);
   };
 
-  const handleMicClick = () => {
-    alert(t('chatbot.voiceInputSoon', 'Voice input coming soon.'));
+  const handleMicClick = async () => {
+    if (isRecording) {
+      // Stop recording
+      setIsRecording(false);
+      if (mediaRecorderRef.current) {
+        mediaRecorderRef.current.stop();
+      }
+      return;
+    }
+    
+    try {
+      // Start recording
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const mediaRecorder = new MediaRecorder(stream);
+      mediaRecorderRef.current = mediaRecorder;
+      audioChunksRef.current = [];
+      
+      mediaRecorder.ondataavailable = (event) => {
+        if (event.data.size > 0) {
+          audioChunksRef.current.push(event.data);
+        }
+      };
+      
+      mediaRecorder.onstop = async () => {
+        // Process the recorded audio
+        await processAudio();
+        
+        // Stop all tracks to release the microphone
+        stream.getTracks().forEach(track => track.stop());
+      };
+      
+      // Start recording
+      mediaRecorder.start();
+      setIsRecording(true);
+    } catch (error) {
+      console.error('Error accessing microphone:', error);
+      alert(t('chatbot.microphoneError', 'Error accessing microphone. Please check your permissions.'));
+    }
+  };
+  
+  const processAudio = async () => {
+    if (audioChunksRef.current.length === 0) return;
+    
+    try {
+      setIsProcessingVoice(true);
+      
+      // Create audio blob and convert to base64
+      const audioBlob = new Blob(audioChunksRef.current, { type: 'audio/wav' });
+      const base64Audio = await blobToBase64(audioBlob);
+      
+      // Add user message with loading indicator
+      const userMessageId = Date.now().toString();
+      const userMessage: Message = {
+        id: userMessageId,
+        text: t('chatbot.processing', 'Processing your voice message...'),
+        sender: 'user',
+        timestamp: new Date(),
+      };
+      
+      setMessages(prev => [...prev, userMessage]);
+      
+      // Send to backend
+      const response = await fetch('http://localhost:8000/voice/process', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ audio: base64Audio }),
+      });
+      
+      if (!response.ok) {
+        throw new Error(`API request failed with status ${response.status}`);
+      }
+      
+      const data = await response.json();
+      
+      // Update user message with transcript
+      setMessages(prev => 
+        prev.map(msg => 
+          msg.id === userMessageId 
+            ? { ...msg, text: data.transcript } 
+            : msg
+        )
+      );
+      
+      // Add bot response
+      const botMessage: Message = {
+        id: (Date.now() + 1).toString(),
+        text: data.answer,
+        sender: 'bot',
+        timestamp: new Date(),
+        audioUrl: data.audio_url,
+      };
+      
+      setMessages(prev => [...prev, botMessage]);
+      
+      // Play the audio response
+      const audio = new Audio(`http://localhost:8000${data.audio_url}`);
+      audio.play();
+      
+    } catch (error) {
+      console.error('Error processing audio:', error);
+      alert(t('chatbot.processingError', 'Error processing your voice message.'));
+    } finally {
+      setIsProcessingVoice(false);
+    }
+  };
+  
+  const blobToBase64 = (blob: Blob): Promise<string> => {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        if (typeof reader.result === 'string') {
+          // Remove the data URL prefix (e.g., 'data:audio/wav;base64,')
+          const base64String = reader.result.split(',')[1];
+          resolve(base64String);
+        } else {
+          reject(new Error('Failed to convert blob to base64'));
+        }
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(blob);
+    });
   };
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -178,6 +304,15 @@ const ChatBot = () => {
                         📎 {message.fileName}
                       </div>
                     )}
+                    {message.audioUrl && message.sender === 'bot' && (
+                      <div className="mt-2">
+                        <audio 
+                          className="hidden" 
+                          src={`http://localhost:8000${message.audioUrl}`} 
+                          autoPlay 
+                        />
+                      </div>
+                    )}
                   </div>
                 </div>
               ))
@@ -206,11 +341,16 @@ const ChatBot = () => {
                 <Button
                   type="button"
                   size="icon"
-                  variant="ghost"
+                  variant={isRecording ? "destructive" : "ghost"}
                   className="h-8 w-8 rounded-full"
                   onClick={handleMicClick}
+                  disabled={isProcessingVoice}
                 >
-                  <Mic className="h-4 w-4" />
+                  {isProcessingVoice ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <Mic className={`h-4 w-4 ${isRecording ? 'animate-pulse' : ''}`} />
+                  )}
                 </Button>
                 <label htmlFor="file-upload">
                   <Button
