@@ -1,6 +1,4 @@
-# Welcome to your Lovable project
-
-## Project info
+# AgroTech - An AI baed farmer assistive platform
 
 **URL**: https://smartagrotechai.lovable.app
 
