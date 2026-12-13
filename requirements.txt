@@ -26,3 +26,15 @@ pyaudio
 google-cloud-speech 
 google-cloud-translate
 google-cloud-texttospeech
+
+# SynerPheonix prototypes
+pandas
+langchain-chroma
+Pillow
+torch
+SpeechRecognition
+translators
+gTTS
+pygame
+deep-translator
+langdetect
